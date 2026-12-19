@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com), versioning: SemVer.
 
+## [0.1.2] - 2026-12-19
+### Changed
+- Step 9: the vertical of a generated scene comes from the Higgsfield AI reframe or a new 9:16 generation with the same sheets and prompt, checked side by side with the original and shown to the owner. The two-halves cut and the band were an error in our project, not a method, and left the step-by-step.
+- New rule 15: a paid generation is never thrown away before its owner sees it. Costs now count 77.5 credits as avoidable; the 99.75 reframe was the right tool, dropped unseen.
+
+### Added
+- Recommendation of Higgsfield's Anime Studio, where our sheets came from, in step 3 and in the README.
+
 ## [0.1.1] - 2026-12-19
 ### Added
 - Step 4 now starts with camera references: anime drawings with more than three vanishing points (Pinterest) for the impact shots, read into lens, angle and horizon, kept as links and never uploaded or committed.

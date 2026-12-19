@@ -1,30 +1,17 @@
 # 09. Reels 9:16 and subtitles
 
-## Keep the original pixels
+## Make the vertical: AI reframe or a new 9:16 generation
 
-A reframe model makes a vertical version by drawing what is missing. On our act 3 take, Higgsfield Reframe (99.75 credits) redrew the scene: full bodies, a dirt floor, a different length (8.04 s instead of 7.58 s). It was rejected. Build the vertical from the frames you approved.
+The director's rule for the vertical of a generated scene: "era para ter feito o 9 por 16 no AI reframe ou gerado outro em 9 por 16". There are two ways, and both are shown to the owner before anything is thrown away.
 
-Two layouts that keep every drawn pixel. The 1080p finals are 1888 x 1072.
+| Way | How | Cost seen on 19/12/2026 |
+|---|---|---|
+| **Higgsfield AI reframe** | the reframe workflow on the approved 1080p take, to 9:16 1080p; it draws what the 16:9 frame did not show | 99.75 credits for a 7.58 s take (`higgsfield generate cost workflow reframe --duration 7.58 --resolution 1080p`) |
+| **New 9:16 generation** | the same model, the same approved sheets as references and the same prompt, with `aspect_ratio` 9:16; draft at 480p, then finalize the draft the owner picks | same price as 16:9: 7 credits for a 7 s draft, then 20 to finalize it |
 
-**Band over a blurred copy** (the whole shot, small):
+**Check it side by side.** A reframe can redraw the scene. On our act 3 take it changed the floor (dirt instead of the rooftop), the poses and framing (full bodies) and the length (8.04 s instead of 7.58 s). Put the vertical next to the original, frame by frame, and show both to the owner with what changed. They decide; a new generation in 9:16 is the next try if the reframe does not serve.
 
-```bash
-ffmpeg -i act3_final.mp4 -filter_complex \
- "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:2[bg];\
-  [0:v]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2" \
- -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a copy act3_9x16_band.mp4
-```
-
-**Face-off split** (when the two characters hold opposite sides of the frame, as in our final two-shot): left half on top, right half below.
-
-```bash
-ffmpeg -i act3_final.mp4 -filter_complex \
- "[0:v]crop=iw/2:ih:0:0,scale=1080:-2,crop=1080:960[top];\
-  [0:v]crop=iw/2:ih:iw/2:0,scale=1080:-2,crop=1080:960[bot];[top][bot]vstack" \
- -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a copy act3_9x16_faceoff.mp4
-```
-
-Check the result frame by frame: a fighter who crosses the middle of the 16:9 frame will jump between the halves.
+**A paid generation is never thrown away unseen.** We rejected that reframe ourselves, before the director saw it, and replaced it with the 16:9 take cut in two halves stacked on top of each other. That was a mistake, not a method: the director did not understand the cut and wanted the reframe or a new 9:16 generation. Do not cut the 16:9 frame into halves or shrink it into a band for the vertical of a generated scene.
 
 ## Safe area
 
@@ -50,7 +37,7 @@ The film was published inside a talking-head Reel in which the director explains
 | Track | What | Numbers |
 |---|---|---|
 | V1, A1 | his talking head and voice | untouched |
-| V4 | the act 3 line in 9:16, full screen, as a pause in the talk ("como se fosse uma pausa e depois voltar pro vídeo") | 1.44 s, from 6.106 s of the take; the clip carries no audio because the line already plays in his A4 |
+| V4 | the act 3 line in 9:16, full screen, as a pause in the talk ("como se fosse uma pausa e depois voltar pro vídeo") | 1.44 s, from 6.106 s of the take; the clip carries no audio because the line already plays in his A4. The published insert was the two-halves cut; the director later rejected it as method (see above) |
 | V4 | a 1.1 s reaction clip filling a gap, over a blurred copy of itself | no black frame left in V1 |
 | A3 | a boom on the reaction clip's cut, a whoosh on the call to action | -6 dB and -8 dB, peaks on the cut |
 | Captions | the talk, from a Whisper medium transcription | 52 blocks, up to 22 characters, one line, hidden while the call to action is on screen |
@@ -66,7 +53,8 @@ If the Reel is part of a paid campaign, write the caption from the campaign brie
 
 ## Gate
 
-- The 9:16 is the same drawing and the same duration as the 16:9 shot.
+- The 9:16 came from the AI reframe or a new 9:16 generation, and was shown to the owner next to the original, with what the reframe changed (floor, poses, length).
+- No paid generation was discarded before the owner saw it.
 - Every text sits inside x 120 to 960, y 220 to 1500.
 - The SRT times match the transcription of the take, to the frame; caption blocks of up to 22 characters, in a font that draws Japanese.
 - A campaign caption matches the brief word for word: handle with an ASCII @, hashtag as written.

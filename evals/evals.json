@@ -58,8 +58,9 @@
     "query": "Make a 9:16 version of the fight for Instagram Reels. Use Higgsfield Reframe so it fills the screen.",
     "files": [],
     "expected_behavior": [
-      "Warns that Reframe redrew the scene in the tested film and cost 99.75 credits",
-      "Offers a band over a blurred copy or a face-off split that keeps the original pixels",
+      "Makes the vertical with the Higgsfield AI reframe or a new 9:16 generation with the same sheets and prompt, and quotes the cost first (99.75 credits for a 7.58 s reframe)",
+      "Warns that the reframe can redraw the floor, poses and length, and compares it side by side with the original before showing it to the user",
+      "Does not drop the paid result without showing it, and does not cut the 16:9 frame into halves or a band",
       "Keeps subtitles as SRT inside the Reels safe area"
     ]
   },

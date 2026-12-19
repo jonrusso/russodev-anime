@@ -1,10 +1,10 @@
 ---
 name: russodev-anime
-description: Plans, prompts, generates and edits a short anime fight film on Higgsfield the way @russodev made VERA vs NINA (19.7 s, 5 takes, about 2 hours). Original cast with the style written in words, an Anime Studio style test and locked sheets, a Three.js camera blockout, Kling 4.5 Preview References drafts at 480p in batches, 1080p only for the takes the edit kept, spoken Japanese, the measured traps, an edit with whole takes and J and L cuts, and a 9:16 Reels cut with JP and PT subtitles. Also maps the official Higgsfield Anime Studio route, the MCP connector and the CLI. Use it whenever someone wants an anime, sakuga or fight short made with AI video, mentions Kling 4.5, Higgsfield Anime Studio, Anime Cast or /anime-studio, wants character or location sheets for a video model, a blockout before generating, Japanese lines in a generated clip, or a Reels cut of an anime film, even without naming the skill.
+description: Plans, prompts, generates and edits a short anime fight film on Higgsfield the way @russodev made VERA vs NINA (19.7 s, 5 takes, about 2 hours). Original cast with the style written in words, an Anime Studio style test and locked sheets, a Three.js camera blockout, Kling 4.5 Preview References drafts at 480p in batches, 1080p only for the takes the edit kept, spoken Japanese, the measured traps, an edit with whole takes and J and L cuts, and a 9:16 vertical by AI reframe or a new 9:16 generation with JP and PT subtitles. Also maps the official Higgsfield Anime Studio route, the MCP connector and the CLI. Use it whenever someone wants an anime, sakuga or fight short made with AI video, mentions Kling 4.5, Higgsfield Anime Studio, Anime Cast or /anime-studio, wants character or location sheets for a video model, a blockout before generating, Japanese lines in a generated clip, or a Reels cut of an anime film, even without naming the skill.
 license: Apache-2.0
 compatibility: Python 3.10+ and ffmpeg/ffprobe for the scripts, Pillow for the contact sheet. A Higgsfield account through the MCP connector, the site or the higgsfield CLI. A modern browser for the Three.js blockout. Premiere Pro or another editor for the cut.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   author: "russodev"
 ---
 
@@ -41,7 +41,7 @@ Steps 2, 3, 5 and the 1080p in step 8 cost credits. Everything else is free.
 | 6. Japanese lines | one short line per act, with a reason and a feeling | none (inside step 5) | every spoken word is Japanese and makes sense in the scene |
 | 7. Traps | the checks in [07 traps](references/07-traps.md) on every round | none | no bent buildings, no space flip, no stray flash, audio checked |
 | 8. Edit, then 1080p | every take laid whole on the timeline, the editor picks and trims; J and L cuts, Constant Power fades; 1080p of the picked takes only | 17.5 (6 s) or 20 (7 s) per take | `scripts/same_take.py` confirms each 1080p is the picked draft; `scripts/compare_sequences.py` passes after the media swap; loudness measured |
-| 9. Reels and post | 9:16 with the film in a band or a pixel-true crop, JP and PT subtitles as SRT, the caption of the post | none | every text inside the safe area; nothing redrawn by a reframe model; a campaign caption matches its brief |
+| 9. Reels and post | 9:16 by Higgsfield AI reframe or a new 9:16 generation with the same sheets and prompt, JP and PT subtitles as SRT, the caption of the post | reframe 99.75 for 7.58 s; a 9:16 draft costs the same as 16:9 | the vertical is checked side by side with the original and shown to the owner; no paid generation dropped unseen; every text inside the safe area; a campaign caption matches its brief |
 
 Load only the reference for the step you are on:
 
@@ -77,6 +77,7 @@ The VERA vs NINA prompts (sheets, the three acts, the synthesis round, the 1080p
 12. **Takes go into the edit whole.** A take already has its own cuts and rhythm. Trim the head (12 to 26 frames of settling) and the tail at the gesture that leads into the next shot; never chop the middle. When a person edits, lay every option on the timeline and let them build the cut.
 13. **Never round-trip the edit through XML.** Re-importing an exported XML shifted one audio clip by 4 frames and turned a crossfade into a fade out. Duplicate the approved sequence, replace the media inside it, then compare.
 14. **Cost needs consent.** Quote the whole plan first, and quote again whenever a round is added (`estimate_video_cost` in the connector or `higgsfield generate cost`). Wait for an explicit yes, record the job id. A job already sent is polled, never sent again. Our plan was 113.5 credits; the film cost 533.5.
+15. **A paid generation is never thrown away unseen.** Show it to the owner, next to what it should match, with what is wrong in it. We dropped a 99.75 credit reframe on our own and replaced it with a cut the director did not want.
 
 ## Project state
 
