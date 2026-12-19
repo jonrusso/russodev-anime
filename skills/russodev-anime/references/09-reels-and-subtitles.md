@@ -49,7 +49,7 @@ The screen recordings and the call-to-action animation made by the agent in that
 
 ## The post caption
 
-If the Reel is part of a paid campaign, write the caption from the campaign brief's posting guidelines. Ours was rejected once by the campaign panel for "missing the required campaign text": it had the brand's name instead of its @ handle, a full-width ＠ that does not become a mention, and the hashtag in lower case. The second caption, with a plain ASCII @ and the hashtag exactly as written in the brief, passed.
+If the Reel is part of a paid campaign, write the caption from the campaign brief's posting guidelines. Ours was rejected once by the campaign panel for "missing the required campaign text": it had the brand's name instead of its @ handle, a full-width at sign (U+FF20) that does not become a mention, and the hashtag in lower case. The second caption, with a plain ASCII @ and the hashtag exactly as written in the brief, passed.
 
 ## Gate
 

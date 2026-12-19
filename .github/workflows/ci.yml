@@ -26,3 +26,4 @@ jobs:
         run: |
           ! grep -rnE "/Users/|Mobile Documents|CloudStorage" --exclude-dir=.git --exclude-dir=.github .
           ! grep -rnE "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}" --exclude-dir=.git --exclude-dir=.github --include=*.md --include=*.json --include=*.py --include=*.html .
+          ! grep -rnF $'\xef\xbc\xa0' --exclude-dir=.git .
