@@ -10,7 +10,7 @@
 
 > Uma skill para fazer um curta de luta em anime com IA na [Higgsfield](https://go.rotasaas.com/anime-gh): elenco original, ficha de personagem e de cenário, blockout de câmera, rascunhos em 480p, falas em japonês, edição com takes inteiros e versão vertical para Reels. É o método por trás de VERA vs NINA, 19,7 s feitos em cerca de duas horas com o Kling 4.5 Preview.
 
-O resultado: [o Reel no Instagram](https://www.instagram.com/p/DhJbTe3BsG2/). A skill cobre o processo inteiro desse filme, sem pular passo: conceito e plano, teste de estilo, fichas, blockout, cinco rodadas de rascunhos, finais em 1080p, edição com J cut, L cut e fade de áudio, versão 9:16, legenda em japonês e português e a legenda do post, com os números reais de cada etapa.
+O resultado: [o Reel no Instagram](https://www.instagram.com/p/DhJbTe3BsG2/). A skill cobre o processo inteiro desse filme, sem pular passo: conceito e plano, teste de estilo, fichas, referências de câmera com mais de 3 pontos de fuga, blockout, cinco rodadas de rascunhos, finais em 1080p, edição com J cut, L cut e fade de áudio, versão 9:16, legenda em japonês e português e a legenda do post, com os números reais de cada etapa.
 
 ## Instalar
 
@@ -53,7 +53,7 @@ As duas usam as mesmas fichas do Anime Studio, o mesmo brief e as mesmas regras 
 ## Como funciona
 
 ```
-conceito ─▶ teste de estilo ─▶ fichas ─▶ blockout ─▶ rascunhos 480p ─▶ edição ─▶ 1080p ─▶ Reels
+conceito ─▶ teste de estilo ─▶ fichas ─▶ refs de câmera e blockout ─▶ rascunhos 480p ─▶ edição ─▶ 1080p ─▶ Reels
  grátis       3,5 créditos     1,75 cada   grátis     1 crédito/s        grátis   só o que entrou   grátis
 ```
 

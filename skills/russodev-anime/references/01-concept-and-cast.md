@@ -17,7 +17,7 @@
    | | 15-17 | the clash: a ring shockwave across the roofs | high aerial |
    | | 17-20 | silence; each on a ledge, gloves and glasses intact, half a smile | rising crane |
 
-   Three rules from that plan held for the whole film: action in the first second, no still pose longer than 0.5 s, one beat per shot.
+   Three rules from that plan held for the whole film: action in the first second, no still pose longer than 0.5 s, one beat per shot. Before the camera column is final, look for impact references with more than three vanishing points; see [04](04-camera-blockout.md).
 3. **Design two original characters you can tell apart at a glance.** Give each one an age, a build, a silhouette, one fixed detail that never leaves them and one identity colour.
 
    | | VERA | NINA |

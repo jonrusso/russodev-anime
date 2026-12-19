@@ -1,10 +1,23 @@
-# 04. Camera blockout in Three.js
+# 04. Camera references and blockout in Three.js
 
 ![Guide frames from the blockout](../../../docs/images/blockout-camera-frames.jpg)
 
 ## Why
 
 A video model invents the camera when you do not give it one, and it tends to start a shot still and settle at the end. Ten minutes of grey boxes decide the angles, lenses and moves for free, and give you still frames to pass as references.
+
+## Before the blockout: impact references with more than three vanishing points
+
+The director's words: "usamos também o pinterest para referencia, onde encontramos esses desenhos com mais de 3 pontos de fuga para ter cenas mais impactantes". Before any camera was blocked, we searched Pinterest for anime fight drawings built on four or five vanishing points and used them to guide the camera and the composition of the impact shots. One of the pins we used: [a perspective study from a fight anime](https://ie.pinterest.com/pin/617837642700816730/).
+
+Why it works: one or two vanishing points read as a calm, level camera. With three, the verticals converge too and the angle becomes steep. With four or five (curvilinear, fisheye), every straight line bends toward the edges of the frame and the hit seems to burst out of the screen.
+
+1. **Search.** Try terms such as "anime perspective", "five point perspective anime", "fisheye anime fight" and "dynamic perspective drawing". Keep only the frames where you can count more than three vanishing points.
+2. **Read each one into numbers.** For each impact beat, write where the vanishing points are, where the horizon sits, how close the camera is, how wide the lens is and which body part comes at the lens.
+3. **Block it.** The Three.js camera is a normal lens, so it can show three vanishing points at most. Take it as far as it goes (14 to 22 mm, very close, a steep angle, a little roll) and write the curvature into the prompt in words.
+4. **Keep it a link.** Third-party drawings are a guide for whoever plans the camera. Do not upload them to the generation, and do not put them in your repository: keep the link and a line about what you took from them, the same as for the style references.
+
+Measured on VERA vs NINA: in words alone, the curvature did not always come back. The gym sheet asked for "steep three-point perspective" and got it. The rooftops sheet asked for "extreme high-angle fisheye perspective" and came back at eye level ([03 sheets](03-sheets.md)). The guide frame from the blockout is what carries the angle, and the words add the curve on top of it. Keep the curve on a fixed frame or on the fighter, too: a lens trick that moves over a city bent the buildings ([07 traps](07-traps.md)).
 
 ## What to do
 
@@ -54,6 +67,7 @@ No mannequin was ever drawn into a take.
 
 ## Gate
 
+- Every impact beat has a reference with more than three vanishing points, kept as a link with a line on what was taken from it.
 - The slowest moment inside any shot is above zero: the camera never stops.
 - At every cut, entering speed divided by leaving speed is between 0.8 and 1.25.
 - One guide frame per shot exported, named `act<N>_a.png`, `_b.png`, `_c.png`.

@@ -4,7 +4,7 @@ description: Plans, prompts, generates and edits a short anime fight film on Hig
 license: Apache-2.0
 compatibility: Python 3.10+ and ffmpeg/ffprobe for the scripts, Pillow for the contact sheet. A Higgsfield account through the MCP connector, the site or the higgsfield CLI. A modern browser for the Three.js blockout. Premiere Pro or another editor for the cut.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   author: "russodev"
 ---
 
@@ -36,7 +36,7 @@ Steps 2, 3, 5 and the 1080p in step 8 cost credits. Everything else is free.
 | 1. Concept, cast, brief | the fight in one sentence, two original characters, a brief with the rules every shot follows | none | no franchise, character or studio name anywhere; style written as technique |
 | 2. Style test | one character sheet in two Anime Studio styles | 2 sheets, 3.5 credits | the user picks one style by eye, side by side |
 | 3. Sheets | character and location sheets in the chosen style, 2K | 1.75 credits each | the user approves each sheet; approved sheets are locked |
-| 4. Camera blockout | Three.js previz of every shot, 3 guide frames per act | none | no shot starts or ends with the camera stopped; speed matches at every cut |
+| 4. Camera references and blockout | anime drawings with more than three vanishing points for the impact shots (Pinterest), then a Three.js previz of every shot, 3 guide frames per act | none | every impact beat has its reference, kept as a link; no shot starts or ends with the camera stopped; speed matches at every cut |
 | 5. Drafts | 480p drafts in batches of 5 per act | 1 credit per second | `scripts/check_prompt.py` passes; cost quoted and approved; contact sheet built |
 | 6. Japanese lines | one short line per act, with a reason and a feeling | none (inside step 5) | every spoken word is Japanese and makes sense in the scene |
 | 7. Traps | the checks in [07 traps](references/07-traps.md) on every round | none | no bent buildings, no space flip, no stray flash, audio checked |
@@ -51,7 +51,7 @@ Load only the reference for the step you are on:
 | 1 | [concept, cast and brief](references/01-concept-and-cast.md) |
 | 2 | [style test](references/02-style-test.md) |
 | 3 | [character and location sheets](references/03-sheets.md) |
-| 4 | [camera blockout in Three.js](references/04-camera-blockout.md) |
+| 4 | [camera references and blockout in Three.js](references/04-camera-blockout.md) |
 | 5 | [A: Kling drafts and finals](references/05a-kling-drafts-and-finals.md) or [B: Anime Studio video](references/05b-anime-studio-video.md) |
 | 6 | [Japanese dialogue](references/06-japanese-dialogue.md) |
 | 7 | [measured traps](references/07-traps.md) |
@@ -67,7 +67,7 @@ The VERA vs NINA prompts (sheets, the three acts, the synthesis round, the 1080p
 2. **Write a brief before the first image.** One page with the rules every shot follows: the look, the world, which side of the line each fighter holds, the rhythm of a hit, the faces, the body state, the sound. Every prompt repeats what it needs from it; no prompt relies on another take.
 3. **Pick the style before the cast grows.** One sheet of one character in two styles, chosen side by side. Changing style after five sheets means redoing five sheets.
 4. **Approved sheets are locked.** Every take references the same files. Never paint over a sheet to fix a take; make a new one and approve it again. When a face drifts, add a face close-up as a reference instead of rewording the prompt.
-5. **Block the camera before you generate.** The camera never starts or ends a shot stopped, and its speed at the end of a shot matches the start of the next. In Route A the blockout becomes three still frames per act plus words.
+5. **Block the camera before you generate.** Start the impact shots from anime drawings with more than three vanishing points: they are what makes a hit come out of the screen. Keep them as links. The camera never starts or ends a shot stopped, and its speed at the end of a shot matches the start of the next. In Route A the blockout becomes three still frames per act plus words.
 6. **Draft in batches, compare, then spend on 1080p.** Five 480p drafts per act, same prompt, side by side. The best shots come from different drafts: a later round can borrow the drawing of one draft and the impacts of another, named by role in the prompt.
 7. **1080p only for what the edit kept.** Finalize with the draft's own job (`draft_job_id` and `resolution` only; anything else returned an error). Four takes finalized before the edit made none of the cut: 77.5 credits for nothing.
 8. **Every spoken word is Japanese, with a reason and a feeling.** An English "Gotcha!" was rejected on sight. One short line per act, tied to an action, with the emotion written next to it, and "no subtitles" in the prompt; subtitles go in the edit.

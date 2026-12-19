@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com), versioning: SemVer.
 
+## [0.1.1] - 2026-12-19
+### Added
+- Step 4 now starts with camera references: anime drawings with more than three vanishing points (Pinterest) for the impact shots, read into lens, angle and horizon, kept as links and never uploaded or committed.
+
 ## [0.1.0] - 2026-12-19
 ### Added
 - `russodev-anime` skill: nine steps from concept to Reels, made from VERA vs NINA (19.7 s, 5 takes, 533.5 credits, about two hours).
