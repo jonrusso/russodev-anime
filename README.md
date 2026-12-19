@@ -8,7 +8,9 @@
 
 </div>
 
-> Uma skill para fazer um curta de luta em anime com IA na [Higgsfield](https://higgsfield.ai/ab/vxaumh?utm_source=github&utm_medium=influencer&utm_campaign=029_anime_kling45&utm_content=russodev_029_readme): elenco original, ficha de personagem e de cenário, blockout de câmera, rascunhos em 480p, falas em japonês, edição com takes inteiros e versão vertical para Reels. É o método por trás de VERA vs NINA, 19,7 s feitos em cerca de duas horas com o Kling 4.5 Preview.
+> Uma skill para fazer um curta de luta em anime com IA na [Higgsfield](https://go.rotasaas.com/anime-gh): elenco original, ficha de personagem e de cenário, blockout de câmera, rascunhos em 480p, falas em japonês, edição com takes inteiros e versão vertical para Reels. É o método por trás de VERA vs NINA, 19,7 s feitos em cerca de duas horas com o Kling 4.5 Preview.
+
+O resultado: [o Reel no Instagram](https://www.instagram.com/p/DhJbTe3BsG2/). A skill cobre o processo inteiro desse filme, sem pular passo: conceito e plano, teste de estilo, fichas, blockout, cinco rodadas de rascunhos, finais em 1080p, edição com J cut, L cut e fade de áudio, versão 9:16, legenda em japonês e português e a legenda do post, com os números reais de cada etapa.
 
 ## Instalar
 
@@ -68,7 +70,7 @@ O caso completo, com custos e todos os erros: [examples/vera-nina/CASE_STUDY.md]
 
 ## O que custou de verdade
 
-533,5 créditos em 19/12/2026: 5 fichas, 37 rascunhos, 9 finais em 1080p e um reframe reprovado. 177,25 deles eram evitáveis (1080p feito antes da edição e um reframe que redesenhou a cena). Um primeiro filme com uma rodada de cinco rascunhos por ato fica perto de 206 créditos. Detalhe em [10-costs.md](skills/russodev-anime/references/10-costs.md).
+O plano foi cotado em 113,5 créditos e o filme custou 533,5 em 19/12/2026: 5 fichas, 37 rascunhos, 9 finais em 1080p e um reframe reprovado. 177,25 deles eram evitáveis (1080p feito antes da edição e um reframe que redesenhou a cena). Um primeiro filme com uma rodada de cinco rascunhos por ato fica perto de 206 créditos. Detalhe em [10-costs.md](skills/russodev-anime/references/10-costs.md).
 
 ## O que tem dentro
 
@@ -124,7 +126,7 @@ Código: [Apache 2.0](LICENSE). Textos, prompts e imagens de exemplo: [CC BY 4.0
 
 ## English summary
 
-**russodev-anime** is an Agent Skill for Claude Code and ChatGPT that plans, prompts, generates and edits a short anime fight film on [Higgsfield](https://higgsfield.ai/ab/vxaumh?utm_source=github&utm_medium=influencer&utm_campaign=029_anime_kling45&utm_content=russodev_029_readme). It is the method behind VERA vs NINA (19.7 s, five takes, about two hours, 533.5 credits): an original cast with the style written in words, an Anime Studio style test and locked sheets, a Three.js camera blockout with speed matching at every cut, Kling 4.5 Preview References drafts at 480p in batches of five, 1080p only for the takes the edit kept, Japanese lines with a feeling, measured traps, an edit with whole takes and J and L cuts, and a 9:16 Reels cut that keeps the original pixels.
+**russodev-anime** is an Agent Skill for Claude Code and ChatGPT that plans, prompts, generates and edits a short anime fight film on [Higgsfield](https://go.rotasaas.com/anime-gh). It is the method behind VERA vs NINA (19.7 s, five takes, about two hours, 533.5 credits): an original cast with the style written in words, an Anime Studio style test and locked sheets, a Three.js camera blockout with speed matching at every cut, Kling 4.5 Preview References drafts at 480p in batches of five, 1080p only for the takes the edit kept, Japanese lines with a feeling, measured traps, an edit with whole takes and J and L cuts, and a 9:16 Reels cut that keeps the original pixels.
 
 It also maps Higgsfield's official Anime Studio route (`animation_studio_video`, up to 45 s, numbered shots), marked as documented but not yet tested by us, and covers the Higgsfield MCP connector, the `higgsfield` CLI and the official Higgsfield skills.
 

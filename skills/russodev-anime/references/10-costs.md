@@ -2,6 +2,10 @@
 
 VERA vs NINA, 19/12/2026, read from the Higgsfield transactions list and confirmed with `higgsfield generate cost`. Credits, not money: the price of a credit depends on your plan.
 
+## Planned against spent
+
+The plan was quoted at 113.5 credits before any image: four sheets, six manga pages, two 480p drafts per act and three 1080p finals. After the first round the director opened the budget ("pode gastar a vontade, força total"), drafts went from two per act to four or five per act in every round, across five rounds, and the film ended at 533.5, 4.7 times the plan. Quote the plan, and quote again whenever a round is added.
+
 ## What was spent
 
 | Item | Count | Unit price | Credits |

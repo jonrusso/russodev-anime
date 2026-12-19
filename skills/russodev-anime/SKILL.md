@@ -40,8 +40,8 @@ Steps 2, 3, 5 and the 1080p in step 8 cost credits. Everything else is free.
 | 5. Drafts | 480p drafts in batches of 5 per act | 1 credit per second | `scripts/check_prompt.py` passes; cost quoted and approved; contact sheet built |
 | 6. Japanese lines | one short line per act, with a reason and a feeling | none (inside step 5) | every spoken word is Japanese and makes sense in the scene |
 | 7. Traps | the checks in [07 traps](references/07-traps.md) on every round | none | no bent buildings, no space flip, no stray flash, audio checked |
-| 8. Edit, then 1080p | whole takes, heads trimmed, J and L cuts; 1080p of the picked takes only | 17.5 (6 s) or 20 (7 s) per take | `scripts/same_take.py` confirms each 1080p is the picked draft; `scripts/compare_sequences.py` passes after the media swap |
-| 9. Reels | 9:16 with the film in a band or a pixel-true crop, JP and PT subtitles as SRT | none | every text inside the safe area; nothing redrawn by a reframe model |
+| 8. Edit, then 1080p | every take laid whole on the timeline, the editor picks and trims; J and L cuts, Constant Power fades; 1080p of the picked takes only | 17.5 (6 s) or 20 (7 s) per take | `scripts/same_take.py` confirms each 1080p is the picked draft; `scripts/compare_sequences.py` passes after the media swap; loudness measured |
+| 9. Reels and post | 9:16 with the film in a band or a pixel-true crop, JP and PT subtitles as SRT, the caption of the post | none | every text inside the safe area; nothing redrawn by a reframe model; a campaign caption matches its brief |
 
 Load only the reference for the step you are on:
 
@@ -56,7 +56,7 @@ Load only the reference for the step you are on:
 | 6 | [Japanese dialogue](references/06-japanese-dialogue.md) |
 | 7 | [measured traps](references/07-traps.md) |
 | 8 | [the edit](references/08-edit.md) |
-| 9 | [Reels 9:16 and subtitles](references/09-reels-and-subtitles.md) |
+| 9 | [Reels 9:16, subtitles and the post](references/09-reels-and-subtitles.md) |
 | Any | [real costs, take by take](references/10-costs.md) |
 
 The VERA vs NINA prompts (sheets, the three acts, the synthesis round, the 1080p call) are in [assets/examples/vera-nina-prompts.md](assets/examples/vera-nina-prompts.md). Templates: [film plan](assets/templates/film_plan.json), [brief](assets/templates/brief_template.md), [job manifest](assets/templates/manifest_template.md) and the [blockout](assets/blockout/blockout_template.html).
@@ -76,7 +76,7 @@ The VERA vs NINA prompts (sheets, the three acts, the synthesis round, the 1080p
 11. **One flash, on the decisive hit.** Name the hit that gets the inverted impact frame. Higgsfield's fight notes and their ITOKIRI cut both keep flashes off every other hit and off cuts. Our act 1 asked for a flash on each of three hits and still made the cut, so treat this as their rule, checked by us only as a warning.
 12. **Takes go into the edit whole.** A take already has its own cuts and rhythm. Trim the head (12 to 26 frames of settling) and the tail at the gesture that leads into the next shot; never chop the middle. When a person edits, lay every option on the timeline and let them build the cut.
 13. **Never round-trip the edit through XML.** Re-importing an exported XML shifted one audio clip by 4 frames and turned a crossfade into a fade out. Duplicate the approved sequence, replace the media inside it, then compare.
-14. **Cost needs consent.** Quote first (`estimate_video_cost` in the connector or `higgsfield generate cost`), wait for an explicit yes, record the job id. A job already sent is polled, never sent again.
+14. **Cost needs consent.** Quote the whole plan first, and quote again whenever a round is added (`estimate_video_cost` in the connector or `higgsfield generate cost`). Wait for an explicit yes, record the job id. A job already sent is polled, never sent again. Our plan was 113.5 credits; the film cost 533.5.
 
 ## Project state
 

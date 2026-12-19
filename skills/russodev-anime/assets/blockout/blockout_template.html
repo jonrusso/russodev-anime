@@ -175,15 +175,15 @@ function frame(ts) {
 }
 requestAnimationFrame(frame);
 
-// export three guide frames per act: start, middle, end
+// export one guide frame per shot, at its middle: act1_a.png, act1_b.png, act1_c.png...
 document.getElementById('export').onclick = async () => {
   playing = false;
   const acts = [...new Set(SHOTS.map(s => s.act))];
   for (const a of acts) {
-    const shots = SHOTS.filter(s => s.act === a), t0 = shots[0].t0, t1 = shots[shots.length-1].t1;
-    for (const [tag, tt] of [['a', t0+0.1], ['b', (t0+t1)/2], ['c', t1-0.1]]) {
-      draw(tt);
-      const link = document.createElement('a'); link.download = `act${a}_${tag}.png`;
+    const shots = SHOTS.filter(s => s.act === a);
+    for (let k = 0; k < shots.length; k++) {
+      draw((shots[k].t0 + shots[k].t1) / 2);
+      const link = document.createElement('a'); link.download = `act${a}_${'abcdefghij'[k]}.png`;
       link.href = renderer.domElement.toDataURL('image/png'); link.click();
       await new Promise(r => setTimeout(r, 250));
     }

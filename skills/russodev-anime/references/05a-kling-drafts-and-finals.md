@@ -22,6 +22,26 @@
 7. **Next round, if needed:** keep what worked, fix only what failed, and say it by role. Our act 2 synthesis used "C fights, D light, A consistency"; act 3 used "D drawings with A impacts".
 8. **Do not finalize yet.** 1080p comes after the edit picks the takes (step 8).
 
+## What the drafts are
+
+- 848 x 480, 24 fps, with the model's own audio (voices and effects).
+- Not the exact length you asked for. Measured: 6.17 to 6.46 s for a 6 s request, 6.79 to 7.67 s for 7 s. Plan the edit on the file, not on the request.
+- Softer than the final. We finalized one act 1 draft early to check: the 1080p re-renders line and detail sharp, and the 480p blur and blocks were compression, not drawing. Judge drawing, faces, hands, space and camera on the 480p; do not reject a draft for softness.
+
+## The rounds of VERA vs NINA
+
+| Round | What changed | Drafts | Outcome |
+|---|---|---|---|
+| v01 | act 1 only, the first prompt | 5 (1 + 4) | D read as the most "top tier" (black-and-white impact frames, extreme angles), B as the most faithful to the blockout; an English "Gotcha!" was rejected |
+| v02 | all three acts, Japanese lines, studio technique written out (held key poses, hits on ones, one-frame inverted impact, smears, debris as cel chunks, a pause before the hit) | 12 | act 1 draft B and act 2 draft D made the final cut; the act 2 and 3 dolly zooms bent the city |
+| v03 | acts 2 and 3, rigid multiplane instead of dolly zoom | 8 | act 2 drafts A and B made the cut |
+| v04 | synthesis by role (below) | 8 | act 3 draft A made the cut |
+| v05 | act 3 with the SPACE RULE (inside the glass box until it bursts) | 4 | continuity fixed; the edit still preferred v04 A |
+
+**Synthesis, act 3.** The director: "Aqui, no ato 3, eu gostei muito do A e do D. O D tem cenas que mostram o rosto, mas o A tem cenas de impacto melhor." The faces and drawing of D (the close clash at 1.75 s and the last shot at 6.5 s) went in as line anchors; the crash zoom, fist against sneaker and box explosion of A went in as action and effect guides. Nothing was edited over either draft.
+
+**Synthesis, act 2.** "No ato 2, as movimentações de luta no C ficaram muito boas. A D foi a melhor iluminação, e a [A] foi a melhor consistência de shot. O B não ficou bom." The hits of C, the light of D and the framing and continuity of A went in as references; B was dropped.
+
 Parameters we sent (connector):
 
 ```json
