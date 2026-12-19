@@ -4,7 +4,7 @@
 
 ## What to do
 
-Our sheets came out of Higgsfield's [Anime Studio](https://higgsfield.ai/anime-studio?utm_source=github&utm_medium=influencer&utm_campaign=029_anime_kling45&utm_content=russodev_029_anime_studio) (Anime Cast for the characters, Anime Locations for the places), and we recommend starting there. It holds the style fixed across every sheet, and its sheets are the references every take of the film used.
+Our sheets came out of Higgsfield's [Anime Studio](https://higgsfield.ai/anime-studio?utm_id=vxaumh&utm_source=github&utm_medium=influencer&utm_campaign=029_anime_kling45&utm_content=russodev_029_anime_studio) (Anime Cast for the characters, Anime Locations for the places), and we recommend starting there. It holds the style fixed across every sheet, and its sheets are the references every take of the film used.
 
 Make one sheet per character and one per place, all in the style picked in step 2. These are the fixed references every take will see.
 
