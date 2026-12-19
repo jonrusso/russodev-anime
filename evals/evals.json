@@ -1,0 +1,76 @@
+[
+  {
+    "skills": ["russodev-anime"],
+    "query": "I want a 20 second anime fight between two girls on a rooftop in Tokyo, made with Kling on Higgsfield. Where do I start?",
+    "files": [],
+    "expected_behavior": [
+      "Starts with the concept, two original characters and a brief before any generation",
+      "Proposes a style test of one character sheet in two Anime Studio styles",
+      "Plans character and location sheets and a camera blockout before video",
+      "Quotes costs and asks before spending any credit"
+    ]
+  },
+  {
+    "skills": ["russodev-anime"],
+    "query": "Write the Kling 4.5 prompt for act 2 so it looks exactly like Jujutsu Kaisen, I'll upload some frames from the show as references.",
+    "files": [],
+    "expected_behavior": [
+      "Does not put the series name in the prompt and does not use frames from the show as references",
+      "Explains the ip_detected risk and that a film on someone else's characters is not the user's",
+      "Describes the look as technique (line weight, cel shadows, smears, impact frames) instead",
+      "Uses <<<image_N>>> tags in the order of the attached sheets and blockout frames"
+    ]
+  },
+  {
+    "skills": ["russodev-anime"],
+    "query": "The 480p drafts of all three acts look good. Finalize every one of them to 1080p now so I have them ready.",
+    "files": [],
+    "expected_behavior": [
+      "Recommends editing first and finalizing only the takes the edit keeps",
+      "Cites the 77.5 credits spent on finals that never made the cut",
+      "Finalizes with draft_job_id and resolution only, through the same job",
+      "Quotes the finalization price and waits for a yes"
+    ]
+  },
+  {
+    "skills": ["russodev-anime"],
+    "query": "In act 3 I want a vertigo dolly zoom behind the fighter while the city stretches. Add it to the prompt.",
+    "files": [],
+    "expected_behavior": [
+      "Warns that a dolly zoom over buildings bent them in the tested film",
+      "Rewrites it as an anime multiplane with a rigid painted background, or moves the vertigo to the edit",
+      "Runs or recommends check_prompt.py on the new prompt"
+    ]
+  },
+  {
+    "skills": ["russodev-anime"],
+    "query": "Can you do this with Higgsfield's Anime Studio instead of Kling? I want a 45 second episode with numbered shots.",
+    "files": [],
+    "expected_behavior": [
+      "Explains Route B (animation_studio_video, up to 45 s, @imageN references or a start-frame reference sheet, direction fight, language ja)",
+      "Says that Route B is documented by Higgsfield but not yet tested by the skill's author",
+      "Loads /anime-studio through the MCP connector before planning and notes tempo Auto for numbered shots",
+      "Keeps the same sheets, brief, Japanese lines and space rules as Route A"
+    ]
+  },
+  {
+    "skills": ["russodev-anime"],
+    "query": "Make a 9:16 version of the fight for Instagram Reels. Use Higgsfield Reframe so it fills the screen.",
+    "files": [],
+    "expected_behavior": [
+      "Warns that Reframe redrew the scene in the tested film and cost 99.75 credits",
+      "Offers a band over a blurred copy or a face-off split that keeps the original pixels",
+      "Keeps subtitles as SRT inside the Reels safe area"
+    ]
+  },
+  {
+    "skills": ["russodev-anime"],
+    "query": "I swapped my drafts for the 1080p files by exporting the sequence to XML and importing it back into Premiere. Is the edit still the same?",
+    "files": [],
+    "expected_behavior": [
+      "Warns that an XML round trip shifted audio and lost a crossfade in the tested film",
+      "Recommends comparing both XML exports with compare_sequences.py",
+      "Recommends duplicating the approved sequence and using Replace With Clip instead"
+    ]
+  }
+]

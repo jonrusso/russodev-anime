@@ -1,0 +1,43 @@
+# 10. Real costs, take by take
+
+VERA vs NINA, 19/12/2026, read from the Higgsfield transactions list and confirmed with `higgsfield generate cost`. Credits, not money: the price of a credit depends on your plan.
+
+## What was spent
+
+| Item | Count | Unit price | Credits |
+|---|---|---|---|
+| Anime Studio sheets (2 style test, NINA, gym, rooftops) | 5 | 1.75 | 8.75 |
+| Kling 4.5 drafts, 480p, 6 s | 9 | 6 | 54 |
+| Kling 4.5 drafts, 480p, 7 s | 28 | 7 | 196 |
+| 1080p finals made before the edit (none used) | 4 | 17.5 or 20 | 77.5 |
+| 1080p finals of the five takes in the cut | 5 | 17.5 or 20 | 97.5 |
+| Higgsfield Reframe to 9:16 (rejected) | 1 | 99.75 | 99.75 |
+| **Total** | | | **533.5** |
+
+Draft rounds: act 1, 5 drafts of 6 s; then v02 (4 x 6 s, 4 x 7 s, 4 x 7 s), v03 (8 x 7 s), v04 (8 x 7 s) and v05 (4 x 7 s). 37 drafts, 250 credits.
+
+## What the film needed
+
+- **Waste:** the early 1080p finals (77.5) and the reframe (99.75), 177.25 credits, a third of the total. Rule 7 and the Reels page avoid both.
+- **Floor:** the five takes in the cut cost 34 credits as drafts (6 + 7 + 7 + 7 + 7) and 97.5 as finals; with the sheets, 140.25. No real film hits the floor, because you cannot know in advance which drafts will be the good ones.
+- **A realistic first film** with one round of five drafts per act: 8.75 in sheets, 100 in drafts (5 x 6 s, 5 x 7 s, 5 x 7 s) and 97.5 in finals, about 206 credits. Each extra round of an act adds 35.
+
+## Prices seen on 19/12/2026
+
+| Job | Credits |
+|---|---|
+| Anime Studio character or location sheet, 2K | 1.75 |
+| Kling 4.5 Preview, 480p draft | 1 per second |
+| Kling 4.5 Preview, finalize a 6 s draft to 1080p | 17.5 |
+| Kling 4.5 Preview, finalize a 7 s draft to 1080p | 20 |
+| Kling 4.5 Preview, straight to 1080p, 6 s / 7 s / 10 s (quote only) | 15 / 17.5 / 25 |
+| Higgsfield Reframe, 7.58 s to 9:16 | 99.75 |
+| Anime Studio video | not measured by us: quote it |
+
+## Time
+
+From the first sheet to the last 1080p: about two hours (15:10 to 17:17, Brasília time). The edit took 40 minutes of that.
+
+## Before any paid job
+
+Quote it (`estimate_video_cost` in the connector, `higgsfield generate cost` in the CLI), show the number, wait for a yes, write the job id in the manifest. If a job was already sent, poll it; never send it again.

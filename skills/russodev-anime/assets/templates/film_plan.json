@@ -1,0 +1,55 @@
+{
+  "title": "VERA vs NINA",
+  "logline": "A loud fighter and a calm one go through a rooftop gym, the sky and a glass box, and the fight is still not over.",
+  "route": "A",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "style": {"source": "higgsfield", "id": "modern_tv"},
+  "characters": [
+    {"name": "VERA", "age": 19, "fixed_detail": "lime fingerless MMA gloves", "colour": "lime", "sheet": "sheets/vera.png"},
+    {"name": "NINA", "age": 17, "fixed_detail": "round gold wire glasses", "colour": "sky grey with orange stripes", "sheet": "sheets/nina.png"}
+  ],
+  "locations": [
+    {"name": "rooftop gym", "sheet": "sheets/gym.png"},
+    {"name": "city rooftops", "sheet": "sheets/rooftops.png"}
+  ],
+  "acts": [
+    {
+      "act": 1,
+      "name": "the fall",
+      "duration": 6,
+      "location": "rooftop gym",
+      "references": ["sheets/vera.png", "sheets/nina.png", "sheets/gym.png", "blockout/act1_a.png", "blockout/act1_b.png", "blockout/act1_c.png"],
+      "prompt_file": "prompts/act1_v02.txt",
+      "line": {"speaker": "VERA", "feeling": "shouting", "text": "行くぞ！", "meaning": "here I go"},
+      "decisive_hit": "NINA's heel launches VERA into the skylight",
+      "space_rule": "both inside the gym until VERA goes through the skylight"
+    },
+    {
+      "act": 2,
+      "name": "the sky",
+      "duration": 7,
+      "location": "city rooftops",
+      "references": ["sheets/vera.png", "sheets/nina.png", "sheets/rooftops.png", "blockout/act2_a.png", "blockout/act2_b.png", "blockout/act2_c.png"],
+      "prompt_file": "prompts/act2_v03.txt",
+      "line": {"speaker": "VERA", "feeling": "laughing in freefall", "text": "楽しくなってきた！", "meaning": "now it's getting fun"},
+      "decisive_hit": "the punch under the sun",
+      "space_rule": "in open sky until NINA lands on the water tank"
+    },
+    {
+      "act": 3,
+      "name": "the impact",
+      "duration": 7,
+      "location": "city rooftops",
+      "references": ["sheets/vera.png", "sheets/nina.png", "sheets/rooftops.png", "blockout/act3_a.png", "blockout/act3_b.png", "blockout/act3_c.png"],
+      "prompt_file": "prompts/act3_v04.txt",
+      "line": {"speaker": "VERA", "feeling": "out of breath, grinning", "text": "まだ終わってないよ。", "meaning": "it's not over yet"},
+      "decisive_hit": "fist against sneaker sole inside the glass box",
+      "space_rule": "INSIDE the glass box until it bursts"
+    }
+  ],
+  "drafts_per_act": 5,
+  "draft_resolution": "480p",
+  "final_resolution": "1080p",
+  "reels": {"layout": "band", "subtitles": ["ja", "pt-BR"]}
+}

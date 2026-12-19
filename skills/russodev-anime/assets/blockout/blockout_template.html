@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Camera blockout</title>
+<style>
+  body{margin:0;background:#16181c;color:#e8e8e8;font:13px/1.45 system-ui,sans-serif;display:flex;gap:16px;padding:16px;flex-wrap:wrap}
+  canvas{display:block;border-radius:6px}
+  #side{width:360px}
+  h1{font-size:15px;margin:0 0 8px}
+  button{background:#2b2f36;color:#fff;border:1px solid #444;border-radius:5px;padding:6px 10px;margin:0 6px 6px 0;cursor:pointer}
+  input[type=range]{width:960px}
+  table{border-collapse:collapse;width:100%;margin-top:6px}
+  td,th{border-bottom:1px solid #333;padding:3px 4px;text-align:left}
+  .ok{color:#9be564}.bad{color:#ff7b6b}.dim{color:#999}
+  #shotlist div{cursor:pointer;padding:2px 0}#shotlist div:hover{color:#9be564}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div>
+  <canvas id="view"></canvas>
+  <input id="scrub" type="range" min="0" max="1000" value="0">
+  <div id="now" class="dim"></div>
+</div>
+<div id="side">
+  <h1>Camera blockout</h1>
+  <button id="play">Play / pause (space)</button><button id="export">Export guide frames</button>
+  <div id="gate"></div>
+  <table id="cuts"></table>
+  <h1 style="margin-top:12px">Shots</h1>
+  <div id="shotlist"></div>
+  <p class="dim">Edit FIGHTERS, SHOTS and HITS in this file. Grey mannequins are placeholders: the prompt tells the model never to draw them.</p>
+</div>
+<script type="module">
+import * as THREE from 'three';
+
+// ---------- edit here ----------
+const FPS = 24;
+// Fighter positions over time: [t, x, y, z]. A is marked lime, B orange.
+const FIGHTERS = {
+  A: [[0,-1.5,0,0],[2,-0.6,0,0],[4,-0.4,1.5,0],[6,-3,0.2,1],[9,-2,0,-1],[13,-0.5,0,0],[15,-4,0,0],[20,-4,0,0]],
+  B: [[0,1.5,0,0],[2,0.6,0,0],[4,0.8,0,0],[6,3,0,-1],[9,2,0,1],[13,0.5,0,0],[15,4,0,0],[20,4,0,0]],
+};
+// One entry per shot. path: camera points (2 or more). look: 'A', 'B', 'mid' or [x,y,z].
+// mm: focal length at start and end. roll: radians at start and end.
+const SHOTS = [
+  {act:1, t0:0,  t1:2,  label:'low push-in on the stance',      path:[[-6,0.4,6],[-4,0.5,4.5],[-2.5,0.8,3.2]], look:'mid', mm:[18,24], roll:[0.15,0]},
+  {act:1, t0:2,  t1:4,  label:'orbit with roll on the exchange', path:[[3,1.5,3],[4,1.8,-1],[1,2,-4]],         look:'mid', mm:[24,30], roll:[0,-0.3]},
+  {act:1, t0:4,  t1:6,  label:'skim low past the posts',         path:[[-3,0.2,-3],[-1,0.25,-2],[1,0.6,-1.5]], look:'A',   mm:[16,22], roll:[-0.2,0.1]},
+  {act:2, t0:6,  t1:9,  label:'rising crane over the city',      path:[[0,4,8],[4,7,5],[7,9,0]],               look:'mid', mm:[24,20], roll:[0.1,-0.2]},
+  {act:2, t0:9,  t1:11, label:'under them, looking up',          path:[[-1,0.2,1.2],[0,0.15,0.4],[1,0.2,-0.6]],look:'B',   mm:[14,16], roll:[0,-0.4]},
+  {act:2, t0:11, t1:13, label:'side track through the antennas', path:[[-8,1.2,4],[-4,1.2,4],[0,1.2,4]],       look:'mid', mm:[35,35], roll:[0,0]},
+  {act:3, t0:13, t1:15, label:'camera on its side, crash zoom',  path:[[0,1,7],[0,1,5]],                       look:'mid', mm:[16,50], roll:[1.57,1.57]},
+  {act:3, t0:15, t1:17, label:'rising aerial, rotating',         path:[[0,6,2],[1,12,1],[2,18,0]],             look:'mid', mm:[35,24], roll:[0,-0.35]},
+  {act:3, t0:17, t1:20, label:'pull back to the two-shot',       path:[[0,2,6],[0,2.5,9],[0,3,12]],            look:'mid', mm:[24,40], roll:[0,0]},
+];
+const HITS = [2.5, 3.1, 3.6, 10.2, 14.4]; // small camera shake on each hit
+// ---------- end of edits ----------
+
+const W = 960, H = 540, DUR = SHOTS[SHOTS.length-1].t1, DT = 1/FPS;
+const V = (x,y,z) => new THREE.Vector3(x,y,z);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const lerp = (a,b,u) => a + (b-a)*u;
+const smooth = u => u*u*(3-2*u);
+// Hermite timing: entry speed v0 and exit speed v1, in units of the shot's average speed. Never zero.
+const herm = (x,v0,v1) => { const x2=x*x, x3=x2*x; return (x3-2*x2+x)*v0 + (-2*x3+3*x2) + (x3-x2)*v1; };
+
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('view'), antialias:true, preserveDrawingBuffer:true});
+renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#eceff3'); scene.fog = new THREE.Fog('#eceff3', 40, 260);
+scene.add(new THREE.HemisphereLight('#ffffff', '#8a8f99', 1.6));
+const sun = new THREE.DirectionalLight('#fff4e0', 2.0); sun.position.set(30, 80, 20); scene.add(sun);
+
+// roof, grid and a city of boxes below it
+const grey = c => new THREE.MeshLambertMaterial({color: c});
+const roof = new THREE.Mesh(new THREE.BoxGeometry(20, 1, 20), grey('#d9dce1')); roof.position.y = -0.5; scene.add(roof);
+const grid = new THREE.GridHelper(20, 20, '#9aa0a8', '#c2c6cc'); grid.position.y = 0.01; scene.add(grid);
+let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 140; i++) {
+  const a = rnd()*Math.PI*2, r = 16 + rnd()*90, w = 4 + rnd()*8, h = 20 + rnd()*60;
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), grey(rnd() > .5 ? '#c9cdd3' : '#b9bec6'));
+  b.position.set(Math.cos(a)*r, -1 - h/2 + rnd()*12, Math.sin(a)*r); scene.add(b);
+}
+// foreground posts for parallax
+for (const [x,z] of [[-7,5],[-5,4.2],[-2.5,4.6],[6,-3],[-6,-6],[2,-7]]) {
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 4, 8), grey('#7d838c')); p.position.set(x, 2, z); scene.add(p);
+}
+// mannequins
+function mannequin(mark) {
+  const g = new THREE.Group(), m = grey('#8e939b');
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.9, 4, 10), m); body.position.y = 0.95; g.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), m); head.position.y = 1.75; g.add(head);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.05, 8, 20), grey(mark)); band.rotation.x = Math.PI/2; band.position.y = 1.2; g.add(band);
+  scene.add(g); return g;
+}
+const FIG = {A: mannequin('#a6e22e'), B: mannequin('#ff8a3d')};
+function fighterAt(keys, t) {
+  let i = 0; while (i < keys.length-2 && t > keys[i+1][0]) i++;
+  const [t0,x0,y0,z0] = keys[i], [t1,x1,y1,z1] = keys[i+1], u = smooth(clamp((t-t0)/(t1-t0), 0, 1));
+  return V(lerp(x0,x1,u), lerp(y0,y1,u), lerp(z0,z1,u));
+}
+function stage(t) { for (const k of ['A','B']) FIG[k].position.copy(fighterAt(FIGHTERS[k], t)); }
+const target = (look, t) => {
+  if (Array.isArray(look)) return V(...look);
+  const a = fighterAt(FIGHTERS.A, t).add(V(0,1.1,0)), b = fighterAt(FIGHTERS.B, t).add(V(0,1.1,0));
+  return look === 'A' ? a : look === 'B' ? b : a.add(b).multiplyScalar(0.5);
+};
+
+// cameras
+const camera = new THREE.PerspectiveCamera(50, W/H, 0.05, 2000); camera.filmGauge = 36;
+for (const s of SHOTS) { s.curve = new THREE.CatmullRomCurve3(s.path.map(p => V(...p)), false, 'centripetal'); s.v0 = 1; s.v1 = 1; }
+function camState(t) {
+  const s = SHOTS.find(c => t >= c.t0 && t < c.t1) || SHOTS[SHOTS.length-1];
+  const k = clamp(herm(clamp((t-s.t0)/(s.t1-s.t0), 0, 1), s.v0, s.v1), 0, 1);
+  return {pos: s.curve.getPointAt(k), look: target(s.look, t), roll: lerp(s.roll[0], s.roll[1], k), mm: s.mm[0]*Math.pow(s.mm[1]/s.mm[0], k)};
+}
+function place(t) {
+  stage(t); const c = camState(t);
+  camera.position.copy(c.pos);
+  const dir = c.look.clone().sub(c.pos).normalize();
+  camera.up.copy(Math.abs(dir.y) > 0.97 ? V(0,0,-1) : V(0,1,0));
+  camera.lookAt(c.look); camera.rotateZ(c.roll); camera.setFocalLength(c.mm);
+  let j = 0; for (const h of HITS) { const d = t-h; if (d >= 0 && d < 0.25) j += 1 - d/0.25; }
+  if (j > 0) { camera.rotateZ(Math.sin(t*90)*0.04*j); camera.rotateX(Math.cos(t*77)*0.025*j); }
+  camera.updateProjectionMatrix();
+}
+
+// screen speed: fraction of the frame crossed per second (rotation, travel, roll and zoom)
+function flow(ta, tb) {
+  const a = camState(ta), b = camState(tb);
+  const fa = a.look.clone().sub(a.pos).normalize(), fb = b.look.clone().sub(b.pos).normalize();
+  const dist = Math.max(0.5, a.look.distanceTo(a.pos)), fov = 2*Math.atan(10.125/a.mm);
+  return ((fa.angleTo(fb) + a.pos.distanceTo(b.pos)/dist)/fov + 0.5*Math.abs(b.roll-a.roll) + Math.abs(Math.log(b.mm/a.mm))) / (tb-ta);
+}
+const EPS = 1e-4;
+const flowEnd = i => flow(SHOTS[i].t1-DT-EPS, SHOTS[i].t1-EPS);
+const flowStart = i => flow(SHOTS[i].t0, SHOTS[i].t0+DT);
+// match the speed on both sides of every cut
+for (let it = 0; it < 12; it++) for (let i = 0; i < SHOTS.length-1; i++) {
+  const fe = flowEnd(i), fs = flowStart(i+1), S = Math.sqrt(fe*fs);
+  SHOTS[i].v1 = clamp(SHOTS[i].v1*S/fe, 0.25, 2.9); SHOTS[i+1].v0 = clamp(SHOTS[i+1].v0*S/fs, 0.25, 2.9);
+}
+const cuts = []; for (let i = 0; i < SHOTS.length-1; i++) { const fe = flowEnd(i), fs = flowStart(i+1); cuts.push({t: SHOTS[i].t1, out: fe, in: fs, ratio: fs/fe}); }
+let minFlow = Infinity, minAt = 0;
+for (let f = 0; f < DUR*FPS-1; f++) { const t = f/FPS, s = SHOTS.find(c => t >= c.t0 && t < c.t1);
+  const v = t+DT < s.t1 ? flow(t, t+DT) : flow(t-DT, t); if (v < minFlow) { minFlow = v; minAt = t; } }
+const cutsOk = cuts.every(c => c.ratio >= 0.8 && c.ratio <= 1.25), moving = minFlow > 0.03;
+window.__measures = {cuts: cuts.map(c => ({t: c.t, out: +c.out.toFixed(3), in: +c.in.toFixed(3), ratio: +c.ratio.toFixed(3)})), minFlow: +minFlow.toFixed(3), minAt, pass: cutsOk && moving};
+
+// panel
+document.getElementById('gate').innerHTML =
+  `<p class="${moving?'ok':'bad'}">Slowest moment: ${minFlow.toFixed(3)} frame/s at ${minAt.toFixed(2)} s ${moving?'(moving)':'(camera nearly stops)'}</p>` +
+  `<p class="${cutsOk?'ok':'bad'}">Cuts: entering / leaving speed ${cutsOk?'all within 0.8 to 1.25':'outside 0.8 to 1.25'}</p>`;
+document.getElementById('cuts').innerHTML = '<tr><th>cut</th><th>leaving</th><th>entering</th><th>ratio</th></tr>' +
+  cuts.map(c => `<tr><td>${c.t.toFixed(2)} s</td><td>${c.out.toFixed(2)}</td><td>${c.in.toFixed(2)}</td><td class="${c.ratio>=0.8&&c.ratio<=1.25?'ok':'bad'}">${c.ratio.toFixed(2)}</td></tr>`).join('');
+const list = document.getElementById('shotlist');
+SHOTS.forEach((s, i) => { const d = document.createElement('div'); d.textContent = `${i+1}. act ${s.act} · ${s.t0}-${s.t1} s · ${s.label} · ${s.mm[0]}→${s.mm[1]} mm`; d.onclick = () => { t = s.t0; playing = false; }; list.appendChild(d); });
+
+// playback
+let t = 0, playing = true, last = performance.now();
+const scrub = document.getElementById('scrub'), now = document.getElementById('now');
+scrub.oninput = () => { t = scrub.value/1000*DUR; playing = false; };
+document.getElementById('play').onclick = () => playing = !playing;
+addEventListener('keydown', e => { if (e.code === 'Space') { playing = !playing; e.preventDefault(); } });
+function draw(tt) { place(tt); renderer.render(scene, camera); }
+function frame(ts) {
+  if (playing) { t += (ts-last)/1000; if (t >= DUR) t = 0; } last = ts;
+  const tf = Math.floor(t*FPS)/FPS; draw(tf);
+  const i = SHOTS.findIndex(s => tf >= s.t0 && tf < s.t1);
+  now.textContent = `${tf.toFixed(2)} s · frame ${Math.round(tf*FPS)} · shot ${i+1} · act ${SHOTS[Math.max(0,i)].act} · ${SHOTS[Math.max(0,i)].label}`;
+  if (playing) scrub.value = t/DUR*1000;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// export three guide frames per act: start, middle, end
+document.getElementById('export').onclick = async () => {
+  playing = false;
+  const acts = [...new Set(SHOTS.map(s => s.act))];
+  for (const a of acts) {
+    const shots = SHOTS.filter(s => s.act === a), t0 = shots[0].t0, t1 = shots[shots.length-1].t1;
+    for (const [tag, tt] of [['a', t0+0.1], ['b', (t0+t1)/2], ['c', t1-0.1]]) {
+      draw(tt);
+      const link = document.createElement('a'); link.download = `act${a}_${tag}.png`;
+      link.href = renderer.domElement.toDataURL('image/png'); link.click();
+      await new Promise(r => setTimeout(r, 250));
+    }
+  }
+};
+</script>
+</body>
+</html>

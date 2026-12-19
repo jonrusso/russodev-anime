@@ -1,0 +1,45 @@
+name: Showcase your film
+description: Share an anime short made with this skill
+title: "[Showcase] "
+labels: ["showcase"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link to the film
+      description: Instagram, TikTok, YouTube or a direct video link
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The fight in one sentence
+    validations:
+      required: true
+  - type: dropdown
+    id: route
+    attributes:
+      label: Route
+      options:
+        - "A: Kling 4.5 References"
+        - "B: Anime Studio video"
+        - "Both"
+    validations:
+      required: true
+  - type: input
+    id: numbers
+    attributes:
+      label: Drafts, finals and credits
+      placeholder: "15 drafts at 480p, 4 finals at 1080p, 210 credits"
+  - type: textarea
+    id: learned
+    attributes:
+      label: What worked and what failed
+      description: Your notes help the next person. Failures are as useful as wins.
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: The characters are mine, the music is licensed, and I allow this film to be featured in this repository's showcase.
+          required: true

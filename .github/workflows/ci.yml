@@ -1,0 +1,28 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install pillow pytest
+      - run: python -m pytest -q tests
+      - name: published prompts pass the gate
+        run: |
+          python - <<'PY'
+          import re, subprocess, sys
+          text = open("skills/russodev-anime/assets/examples/vera-nina-prompts.md", encoding="utf-8").read()
+          for i, block in enumerate(re.findall(r"```text\n(.*?)```", text, re.S)):
+              args = [] if "<<<image_" in block else ["--names-only"]
+              r = subprocess.run([sys.executable, "skills/russodev-anime/scripts/check_prompt.py", "-", *args], input=block, text=True)
+              if r.returncode:
+                  sys.exit(f"prompt block {i} failed")
+          PY
+      - name: no personal paths, ids or secrets
+        run: |
+          ! grep -rnE "/Users/|Mobile Documents|CloudStorage" --exclude-dir=.git --exclude-dir=.github .
+          ! grep -rnE "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}" --exclude-dir=.git --exclude-dir=.github --include=*.md --include=*.json --include=*.py --include=*.html .

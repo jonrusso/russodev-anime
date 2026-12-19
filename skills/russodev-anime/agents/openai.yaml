@@ -1,0 +1,7 @@
+interface:
+  display_name: "Anime fight films (Higgsfield)"
+  short_description: "Cast, sheets, camera blockout, Kling 4.5 or Anime Studio drafts, edit and Reels for short anime fights"
+  brand_color: "#A6E22E"
+  default_prompt: "Interview me about my anime fight idea, then plan the cast, the style test, the sheets and the camera blockout. Quote every cost and ask before spending credits."
+policy:
+  allow_implicit_invocation: true

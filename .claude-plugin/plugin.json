@@ -1,0 +1,21 @@
+{
+  "name": "russodev-anime",
+  "description": "Anime fight films on Higgsfield with Kling 4.5 and Anime Studio.",
+  "version": "0.1.0",
+  "author": {
+    "name": "russodev"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "anime",
+    "sakuga",
+    "fight",
+    "kling",
+    "higgsfield",
+    "anime-studio",
+    "ai-video",
+    "blockout"
+  ],
+  "homepage": "https://github.com/jonrusso/russodev-anime",
+  "repository": "https://github.com/jonrusso/russodev-anime"
+}

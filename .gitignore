@@ -1,0 +1,16 @@
+# outputs and media you generate (never commit)
+outputs/
+drafts/
+finals/
+*.mov
+*.mp4
+*.wav
+*.prproj
+!docs/**/*.mp4
+# local
+__pycache__/
+.pytest_cache/
+.venv/
+venv*/
+.DS_Store
+.env
