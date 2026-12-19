@@ -8,7 +8,7 @@
 
 </div>
 
-> Uma skill para fazer um curta de luta em anime com IA na [Higgsfield](https://go.rotasaas.com/anime-gh): elenco original, ficha de personagem e de cenário, blockout de câmera, rascunhos em 480p, falas em japonês, edição com takes inteiros e versão vertical para Reels. É o método por trás de VERA vs NINA, 19,7 s feitos em cerca de duas horas com o Kling 4.5 Preview.
+> Uma skill para fazer um curta de luta em anime com IA na [Higgsfield](https://higgsfield.ai/ab/vxaumh?utm_source=github&utm_medium=influencer&utm_campaign=029_anime_kling45&utm_content=russodev_029_readme): elenco original, ficha de personagem e de cenário, blockout de câmera, rascunhos em 480p, falas em japonês, edição com takes inteiros e versão vertical para Reels. É o método por trás de VERA vs NINA, 19,7 s feitos em cerca de duas horas com o Kling 4.5 Preview.
 
 ## Instalar
 
@@ -124,7 +124,7 @@ Código: [Apache 2.0](LICENSE). Textos, prompts e imagens de exemplo: [CC BY 4.0
 
 ## English summary
 
-**russodev-anime** is an Agent Skill for Claude Code and ChatGPT that plans, prompts, generates and edits a short anime fight film on [Higgsfield](https://go.rotasaas.com/anime-gh). It is the method behind VERA vs NINA (19.7 s, five takes, about two hours, 533.5 credits): an original cast with the style written in words, an Anime Studio style test and locked sheets, a Three.js camera blockout with speed matching at every cut, Kling 4.5 Preview References drafts at 480p in batches of five, 1080p only for the takes the edit kept, Japanese lines with a feeling, measured traps, an edit with whole takes and J and L cuts, and a 9:16 Reels cut that keeps the original pixels.
+**russodev-anime** is an Agent Skill for Claude Code and ChatGPT that plans, prompts, generates and edits a short anime fight film on [Higgsfield](https://higgsfield.ai/ab/vxaumh?utm_source=github&utm_medium=influencer&utm_campaign=029_anime_kling45&utm_content=russodev_029_readme). It is the method behind VERA vs NINA (19.7 s, five takes, about two hours, 533.5 credits): an original cast with the style written in words, an Anime Studio style test and locked sheets, a Three.js camera blockout with speed matching at every cut, Kling 4.5 Preview References drafts at 480p in batches of five, 1080p only for the takes the edit kept, Japanese lines with a feeling, measured traps, an edit with whole takes and J and L cuts, and a 9:16 Reels cut that keeps the original pixels.
 
 It also maps Higgsfield's official Anime Studio route (`animation_studio_video`, up to 45 s, numbered shots), marked as documented but not yet tested by us, and covers the Higgsfield MCP connector, the `higgsfield` CLI and the official Higgsfield skills.
 
