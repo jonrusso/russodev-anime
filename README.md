@@ -8,7 +8,7 @@
 
 </div>
 
-> Uma skill para fazer um curta de luta em anime com IA na [Higgsfield](https://go.rotasaas.com/anime-gh): elenco original, ficha de personagem e de cenário, blockout de câmera, rascunhos em 480p, falas em japonês, edição com takes inteiros e versão vertical para Reels. É o método por trás de VERA vs NINA, 19,7 s feitos em cerca de duas horas com o Kling 4.5 Preview. As fichas dos personagens e dos cenários saíram do [Anime Studio](https://higgsfield.ai/anime-studio?utm_id=vxaumh&utm_source=github&utm_medium=influencer&utm_campaign=029_anime_kling45&utm_content=russodev_029_anime_studio) da Higgsfield, e recomendamos começar por ele.
+> Uma skill para fazer um curta de luta em anime com IA na [Higgsfield](https://go.rotasaas.com/anime-gh): elenco original, ficha de personagem e de cenário, blockout de câmera, rascunhos em 480p, falas em japonês, edição com takes inteiros e versão vertical para Reels. É o método por trás de VERA vs NINA, 19,7 s feitos em cerca de duas horas com o Kling 4.5 Preview. As fichas dos personagens e dos cenários saíram do [Anime Studio](https://higgsfield.ai/anime-studio?utm_id=vxaumh&utm_source=github&utm_medium=influencer&utm_campaign=029_anime_kling45&utm_content=russodev_029_anime_studio) da Higgsfield, e recomendamos começar por ele. Ele roda sobre o próprio Kling 4.5 e acrescenta o estilo fixo, os desenhos segurados (fps de anime) e a folha de referência, o que corrige muitos artefatos dos rascunhos de 480p.
 
 O resultado: [o Reel no Instagram](https://www.instagram.com/p/DhJbTe3BsG2/). A skill cobre o processo inteiro desse filme, sem pular passo: conceito e plano, teste de estilo, fichas, referências de câmera com mais de 3 pontos de fuga, blockout, cinco rodadas de rascunhos, finais em 1080p, edição com J cut, L cut e fade de áudio, versão 9:16, legenda em japonês e português e a legenda do post, com os números reais de cada etapa.
 
@@ -46,6 +46,7 @@ A skill e os guias estão em inglês de propósito: é a língua em que os agent
 | O que é | o que fizemos em VERA vs NINA | o framework oficial da Higgsfield |
 | Vídeo | um ato por chamada, 6 a 7 s | uma cena de 3 a 45 s com planos numerados |
 | Referências | fichas, quadros do blockout e dos rascunhos | até 10 imagens ou uma folha de referência como primeiro quadro |
+| Por baixo | Kling 4.5 direto | Kling 4.5 com o estúdio por cima: prompt escrito pelo Anime Studio, estilo fixo, fps de anime, folha de referência |
 | Situação | testada, com filme pronto | documentada pela Higgsfield, ainda não testada por nós |
 
 As duas usam as mesmas fichas do Anime Studio, o mesmo brief e as mesmas regras de fala e de espaço. A skill também ensina a usar o conector MCP, a CLI da Higgsfield (com preços conferidos por `generate cost`) e as [skills oficiais da Higgsfield](https://github.com/higgsfield-ai/skills).
@@ -77,12 +78,14 @@ O plano foi cotado em 113,5 créditos e o filme custou 533,5 em 19/12/2026: 5 fi
 ```
 skills/russodev-anime/
   SKILL.md        as duas rotas, os nove passos e as 15 regras que mudam o resultado
-  references/     12 arquivos: instalação e rotas, conceito, estilo, fichas, blockout,
+  references/     12 arquivos: instalação e rotas, conceito, estilo, fichas, referências
+                  de câmera, composição e blockout,
                   Kling, Anime Studio, japonês, armadilhas medidas, edição, Reels, custos
   scripts/        4 ferramentas locais: portão de prompt, folha de rascunhos,
                   prova de mesmo take, comparação de sequências
-  assets/         os prompts de VERA vs NINA, modelos de plano, brief e manifesto,
-                  e o blockout em Three.js
+  assets/         os prompts de VERA vs NINA, modelos de plano, brief, manifesto e
+                  folha de composição por plano, e o blockout em Three.js
+                  (grade de terços e horizonte)
 examples/vera-nina/  o estudo de caso
 ```
 

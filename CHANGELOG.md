@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com), versioning: SemVer.
 
+## [0.1.3] - 2026-12-19
+### Added
+- Step 4: cinema composition shot by shot (thirds, leading lines, three planes, 180-degree axis, look room), perspective (horizon, camera height, lens) and a shot composition sheet in `assets/templates/`. The blockout template draws a thirds grid and the horizon (key `g`), never in the exported frames.
+- Route B: Anime Studio runs on Kling 4.5 (model card) and adds prompt writing, a style preset, held drawings (`fps`) and its own reference sheet; what each layer targets among the Kling 4.5 artifacts, with the director's own words.
+
+### Changed
+- Only the ASCII @ in the repository; the full-width at sign is written as U+FF20, with a CI gate.
+
 ## [0.1.2] - 2026-12-19
 ### Changed
 - Step 9: the vertical of a generated scene comes from the Higgsfield AI reframe or a new 9:16 generation with the same sheets and prompt, checked side by side with the original and shown to the owner. The two-halves cut and the band were an error in our project, not a method, and left the step-by-step.

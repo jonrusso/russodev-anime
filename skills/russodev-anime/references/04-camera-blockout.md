@@ -17,7 +17,31 @@ Why it works: one or two vanishing points read as a calm, level camera. With thr
 3. **Block it.** The Three.js camera is a normal lens, so it can show three vanishing points at most. Take it as far as it goes (14 to 22 mm, very close, a steep angle, a little roll) and write the curvature into the prompt in words.
 4. **Keep it a link.** Third-party drawings are a guide for whoever plans the camera. Do not upload them to the generation, and do not put them in your repository: keep the link and a line about what you took from them, the same as for the style references.
 
+### Perspective: horizon, camera height, lens
+
+The vanishing points come from three choices. Write all three down for every shot.
+
+| Choice | What it does | How to set it in the blockout |
+|---|---|---|
+| **Horizon** | the line at the camera's height; every level line meets on it. Low in the frame: the fighter towers over the city. High in the frame: the floor fills the shot and the fighter looks small | the template draws it as a blue line; tilt it with `roll` for a Dutch angle |
+| **Camera height** | low camera looking up (worm's eye): power, the hit coming down on us. High camera looking down (bird's eye): the fall, the city, the scale of the damage. Eye level: the face-off and the line of dialogue | the `y` of the `path` points against the fighters' height (about 1.7) |
+| **Lens** | wide (14 to 24 mm): the fist close to the lens grows huge and the lines spread fast toward the vanishing points. Long (35 to 55 mm): perspective flattens, good for faces and the final two-shot | `mm` at the start and end of the shot |
+
+Three vanishing points need the camera tilted up or down (the verticals converge too). Four or five need the curvature written in the prompt on top of the guide frame.
+
 Measured on VERA vs NINA: in words alone, the curvature did not always come back. The gym sheet asked for "steep three-point perspective" and got it. The rooftops sheet asked for "extreme high-angle fisheye perspective" and came back at eye level ([03 sheets](03-sheets.md)). The guide frame from the blockout is what carries the angle, and the words add the curve on top of it. Keep the curve on a fixed frame or on the fighter, too: a lens trick that moves over a city bent the buildings ([07 traps](07-traps.md)).
+
+## Cinema composition, shot by shot
+
+Every guide frame is a composition, not only an angle. Check these five for each shot before exporting it, and write them in [the shot composition sheet](../assets/templates/shot_composition.md). The template's **Thirds and horizon** button (key `g`) draws the grid and the horizon over the view; they never go into the exported frames.
+
+| Rule | What to check | In a fight |
+|---|---|---|
+| **Thirds** | the eyes, the fist or the point of impact sits on a third line or a crossing, not in the dead centre | centre only on purpose: the symmetrical face-off, the head-on crash zoom |
+| **Leading lines** | the lines of the set (tiles, rooftops, ropes, glass frames, speed lines) run toward the subject or the hit | the vanishing points sit on or near the impact, so the eye lands where the blow lands |
+| **Three planes** | something in the foreground, the fighters in the middle, the world behind | foreground posts, debris, clouds or antennas; they also give the parallax that keeps the camera feeling in motion |
+| **180-degree axis** | each fighter keeps their side of the frame from shot to shot; the camera stays on one side of the line between them | write it in the brief (who holds left, who holds right); cross it only on screen, when they pass each other, never at a cut |
+| **Look room** | space in front of where a character looks or moves, more than behind them | the incoming fighter enters into open space; take the space away only to show someone trapped |
 
 ## What to do
 
@@ -68,6 +92,7 @@ No mannequin was ever drawn into a take.
 ## Gate
 
 - Every impact beat has a reference with more than three vanishing points, kept as a link with a line on what was taken from it.
+- Every shot has its line in the shot composition sheet: thirds, leading lines, three planes, axis, look room, horizon, camera height and lens.
 - The slowest moment inside any shot is above zero: the camera never stops.
 - At every cut, entering speed divided by leaving speed is between 0.8 and 1.25.
 - One guide frame per shot exported, named `act<N>_a.png`, `_b.png`, `_c.png`.

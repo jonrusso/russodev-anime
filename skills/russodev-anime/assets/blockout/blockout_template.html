@@ -14,18 +14,19 @@
   td,th{border-bottom:1px solid #333;padding:3px 4px;text-align:left}
   .ok{color:#9be564}.bad{color:#ff7b6b}.dim{color:#999}
   #shotlist div{cursor:pointer;padding:2px 0}#shotlist div:hover{color:#9be564}
+  #stage{position:relative;width:960px}#overlay{position:absolute;left:0;top:0;pointer-events:none}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body>
 <div>
-  <canvas id="view"></canvas>
+  <div id="stage"><canvas id="view"></canvas><canvas id="overlay" width="960" height="540"></canvas></div>
   <input id="scrub" type="range" min="0" max="1000" value="0">
   <div id="now" class="dim"></div>
 </div>
 <div id="side">
   <h1>Camera blockout</h1>
-  <button id="play">Play / pause (space)</button><button id="export">Export guide frames</button>
+  <button id="play">Play / pause (space)</button><button id="export">Export guide frames</button><button id="grid">Thirds and horizon (g)</button>
   <div id="gate"></div>
   <table id="cuts"></table>
   <h1 style="margin-top:12px">Shots</h1>
@@ -164,7 +165,31 @@ const scrub = document.getElementById('scrub'), now = document.getElementById('n
 scrub.oninput = () => { t = scrub.value/1000*DUR; playing = false; };
 document.getElementById('play').onclick = () => playing = !playing;
 addEventListener('keydown', e => { if (e.code === 'Space') { playing = !playing; e.preventDefault(); } });
-function draw(tt) { place(tt); renderer.render(scene, camera); }
+function draw(tt) { place(tt); renderer.render(scene, camera); drawOverlay(); }
+// thirds grid and the horizon line, drawn on a separate canvas: never in the exported guide frames
+const ov = document.getElementById('overlay').getContext('2d');
+let showGrid = true;
+document.getElementById('grid').onclick = () => showGrid = !showGrid;
+addEventListener('keydown', e => { if (e.code === 'KeyG') showGrid = !showGrid; });
+function drawOverlay() {
+  ov.clearRect(0, 0, W, H); if (!showGrid) return;
+  ov.strokeStyle = 'rgba(255,0,140,0.55)'; ov.lineWidth = 1; ov.beginPath();
+  for (const k of [1,2]) { ov.moveTo(W*k/3, 0); ov.lineTo(W*k/3, H); ov.moveTo(0, H*k/3); ov.lineTo(W, H*k/3); }
+  ov.stroke();
+  // horizon: two far points at the camera's own height, left and right of where it looks
+  const fw = new THREE.Vector3(); camera.getWorldDirection(fw);
+  const f = fw.clone(); f.y = 0;
+  if (f.length() < 0.05) return; // looking straight up or down: no horizon in frame
+  f.normalize(); const r = V(-f.z, 0, f.x);
+  const dirs = [-0.6, 0.6].map(s => f.clone().add(r.clone().multiplyScalar(s)).normalize());
+  if (dirs.some(d => d.dot(fw) <= 0.01)) return; // horizon behind the camera
+  // far points may lie past the far plane; x and y still project correctly
+  const pts = dirs.map(d => camera.position.clone().add(d.multiplyScalar(1e4)).project(camera));
+  const sx = q => (q.x + 1) / 2 * W, sy = q => (1 - q.y) / 2 * H, a = pts[0], b = pts[1];
+  const m = (sy(b) - sy(a)) / ((sx(b) - sx(a)) || 1e-6);
+  ov.strokeStyle = 'rgba(0,170,255,0.8)'; ov.lineWidth = 2; ov.beginPath();
+  ov.moveTo(0, sy(a) - m * sx(a)); ov.lineTo(W, sy(a) + m * (W - sx(a))); ov.stroke();
+}
 function frame(ts) {
   if (playing) { t += (ts-last)/1000; if (t >= DUR) t = 0; } last = ts;
   const tf = Math.floor(t*FPS)/FPS; draw(tf);

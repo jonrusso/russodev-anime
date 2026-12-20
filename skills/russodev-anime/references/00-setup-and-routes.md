@@ -74,4 +74,4 @@ Not in the CLI: `higgsfield model list` (CLI 1.2.3) shows no `animation_studio_*
 | Prompt limit | not documented; ours were 1,850 to 2,090 characters | 5,000 characters, keep under about 4,600 |
 | Tested by us | yes, a finished film | no |
 
-Both routes start from the same sheets, blockout and brief. You can also mix them: a long establishing scene in Route B, the hits in Route A, as long as the sheets and the brief are the same.
+Both run on Kling 4.5: Anime Studio renders its clips with Kling 4.5 and adds its own prompt writing, style preset, held drawings (`fps`) and reference sheet on top, which the director credits with fixing many of the 480p artifacts ([05b](05b-anime-studio-video.md)). Both routes start from the same sheets, blockout and brief. You can also mix them: a long establishing scene in Route B, the hits in Route A, as long as the sheets and the brief are the same.

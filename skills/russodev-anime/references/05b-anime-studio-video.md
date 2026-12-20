@@ -2,6 +2,23 @@
 
 This page summarizes Higgsfield's own framework: the `/anime-studio` preset in the MCP connector and their guide [How to make an anime episode with Higgsfield MCP in Claude](https://higgsfield.ai/guides/itokiri-anime), where their team made ITOKIRI, a 4.5-minute film with 23 scenes and 268 generations. We have not made a film with this route yet. Load `/anime-studio` before you plan: its rules are the source and they change.
 
+## Anime Studio is Kling 4.5 with a studio around it
+
+The model card, read through the connector on 19/12/2026 (`models_explore`, `animation_studio_video`), says it plainly: Anime Studio "draws one hand-drawn anime clip per take, rendered by Kling 4.5 from a prompt Animation Studio writes for it". So Route B runs on the same video model as Route A. What changes is what the studio does around it, and that is where the director saw the difference. In the Reel about this film he says the Anime Studio "está resolvendo vários problemas de artefatos que acabam gerando em gerações de 480p" (is solving several of the artifact problems that 480p generations end up with).
+
+What each layer is documented to do, next to the Kling 4.5 problem it goes after. The left two columns are Higgsfield's documentation. The right column is our reading of our own Route A traps; we have not measured Route B ourselves.
+
+| Layer of Anime Studio (documented) | What it does | Kling 4.5 problem it targets in Route A |
+|---|---|---|
+| The studio writes the Kling prompt | your scene text is rewritten into the prompt Kling receives, with the anime direction (`fight`, `thriller`...) | prompts that drift from anime into a generic look; we wrote every technique by hand (held poses, smears, impact frames) |
+| Built-in `style` preset on video | the same ink, era and shading as the sheets; "without a preset each request settles its own line and color" | line weight and colour changing from take to take |
+| `fps` 24, 16, 12 or 8: "new drawings a second, applied to the rendered clip" | real held drawings, as in TV anime (12 = on twos) | in-between frames that melt and wobble on fast moves, which no anime has |
+| One reference sheet the studio assembles and trims itself | up to 10 pictures drawn into one sheet the clip opens on, then cut off | leftover reference frames; faces drifting from the sheets |
+| `start_image` "redrawn in the style first when it is not anime" | a non-anime frame is redrawn in the chosen style before it moves | a blockout or photo frame leaking its look into the take |
+| 480p draft, 1080p from the same `draft_job_id` | the same as Route A | the softness and blocks of the 480p are compression; the 1080p re-renders them (measured in Route A) |
+
+The `/anime-studio` finishing notes also mention an **Auto Cleanup** pass that never runs by itself: check that it is in the model catalog before you count on it, and ask for it only if your user wants it.
+
 ## What the model takes
 
 `animation_studio_video`, as documented on 19/12/2026:

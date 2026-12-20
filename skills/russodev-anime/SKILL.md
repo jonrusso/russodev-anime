@@ -4,7 +4,7 @@ description: Plans, prompts, generates and edits a short anime fight film on Hig
 license: Apache-2.0
 compatibility: Python 3.10+ and ffmpeg/ffprobe for the scripts, Pillow for the contact sheet. A Higgsfield account through the MCP connector, the site or the higgsfield CLI. A modern browser for the Three.js blockout. Premiere Pro or another editor for the cut.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   author: "russodev"
 ---
 
@@ -18,14 +18,14 @@ Steps 1 to 4 and 6 to 9 are the same in both routes. They differ only in the vid
 
 | | Route A: Kling 4.5 References (what we did) | Route B: Anime Studio video (Higgsfield's official framework) |
 |---|---|---|
-| Model | `kling_4_5_preview`, References mode | `animation_studio_video` |
+| Model | `kling_4_5_preview`, References mode | `animation_studio_video`, rendered by Kling 4.5 with the studio's prompt writing, style preset, held drawings (`fps`) and reference sheet on top |
 | Shape | one act per call, 6 to 7 s, cut later | one scene per call, 3 to 45 s, shots numbered inside the prompt |
 | References | sheets, blockout frames and draft frames as `<<<image_N>>>` | `@image1` to `@image10`, or a numbered reference sheet as the start frame |
 | Control | every image and every word is yours | built-in style, palette, tempo, `direction: fight`, fps, `language: ja`, sound |
 | Evidence | tested: 37 drafts, 9 finals, one finished film | documented by Higgsfield and shown in their ITOKIRI guide; not tested by us yet |
 | Reference | [05a Kling drafts and finals](references/05a-kling-drafts-and-finals.md) | [05b Anime Studio video](references/05b-anime-studio-video.md) |
 
-Pick A when you want to steer each act with your own frames and the camera from a blockout. Pick B when you want longer scenes, many episodes in parallel and Higgsfield's own fight direction. The sheets in both routes come from Anime Studio's image models, which is what we used. Setup for the MCP connector, the CLI and the official Higgsfield skills: [00 setup and routes](references/00-setup-and-routes.md).
+Pick A when you want to steer each act with your own frames and the camera from a blockout. Pick B when you want longer scenes, many episodes in parallel and Higgsfield's own fight direction; the director credits Anime Studio with fixing many of the artifacts of raw Kling 4.5 at 480p (what each layer does: [05b](references/05b-anime-studio-video.md)). The sheets in both routes come from Anime Studio's image models, which is what we used. Setup for the MCP connector, the CLI and the official Higgsfield skills: [00 setup and routes](references/00-setup-and-routes.md).
 
 ## The nine steps
 
@@ -36,7 +36,7 @@ Steps 2, 3, 5 and the 1080p in step 8 cost credits. Everything else is free.
 | 1. Concept, cast, brief | the fight in one sentence, two original characters, a brief with the rules every shot follows | none | no franchise, character or studio name anywhere; style written as technique |
 | 2. Style test | one character sheet in two Anime Studio styles | 2 sheets, 3.5 credits | the user picks one style by eye, side by side |
 | 3. Sheets | character and location sheets in the chosen style, 2K | 1.75 credits each | the user approves each sheet; approved sheets are locked |
-| 4. Camera references and blockout | anime drawings with more than three vanishing points for the impact shots (Pinterest), then a Three.js previz of every shot, 3 guide frames per act | none | every impact beat has its reference, kept as a link; no shot starts or ends with the camera stopped; speed matches at every cut |
+| 4. Camera references and blockout | anime drawings with more than three vanishing points for the impact shots (Pinterest); horizon, camera height and lens per shot; a Three.js previz of every shot, 3 guide frames per act | none | every impact beat has its reference, kept as a link; every shot passes the composition sheet (thirds, leading lines, three planes, 180-degree axis, look room); no shot starts or ends with the camera stopped; speed matches at every cut |
 | 5. Drafts | 480p drafts in batches of 5 per act | 1 credit per second | `scripts/check_prompt.py` passes; cost quoted and approved; contact sheet built |
 | 6. Japanese lines | one short line per act, with a reason and a feeling | none (inside step 5) | every spoken word is Japanese and makes sense in the scene |
 | 7. Traps | the checks in [07 traps](references/07-traps.md) on every round | none | no bent buildings, no space flip, no stray flash, audio checked |
@@ -59,7 +59,7 @@ Load only the reference for the step you are on:
 | 9 | [Reels 9:16, subtitles and the post](references/09-reels-and-subtitles.md) |
 | Any | [real costs, take by take](references/10-costs.md) |
 
-The VERA vs NINA prompts (sheets, the three acts, the synthesis round, the 1080p call) are in [assets/examples/vera-nina-prompts.md](assets/examples/vera-nina-prompts.md). Templates: [film plan](assets/templates/film_plan.json), [brief](assets/templates/brief_template.md), [job manifest](assets/templates/manifest_template.md) and the [blockout](assets/blockout/blockout_template.html).
+The VERA vs NINA prompts (sheets, the three acts, the synthesis round, the 1080p call) are in [assets/examples/vera-nina-prompts.md](assets/examples/vera-nina-prompts.md). Templates: [film plan](assets/templates/film_plan.json), [brief](assets/templates/brief_template.md), [job manifest](assets/templates/manifest_template.md), [shot composition sheet](assets/templates/shot_composition.md) and the [blockout](assets/blockout/blockout_template.html).
 
 ## Rules that change outcomes
 
@@ -67,7 +67,7 @@ The VERA vs NINA prompts (sheets, the three acts, the synthesis round, the 1080p
 2. **Write a brief before the first image.** One page with the rules every shot follows: the look, the world, which side of the line each fighter holds, the rhythm of a hit, the faces, the body state, the sound. Every prompt repeats what it needs from it; no prompt relies on another take.
 3. **Pick the style before the cast grows.** One sheet of one character in two styles, chosen side by side. Changing style after five sheets means redoing five sheets.
 4. **Approved sheets are locked.** Every take references the same files. Never paint over a sheet to fix a take; make a new one and approve it again. When a face drifts, add a face close-up as a reference instead of rewording the prompt.
-5. **Block the camera before you generate.** Start the impact shots from anime drawings with more than three vanishing points: they are what makes a hit come out of the screen. Keep them as links. The camera never starts or ends a shot stopped, and its speed at the end of a shot matches the start of the next. In Route A the blockout becomes three still frames per act plus words.
+5. **Block the camera before you generate.** Start the impact shots from anime drawings with more than three vanishing points: they are what makes a hit come out of the screen. Keep them as links. Compose every guide frame like a film shot: thirds, leading lines, three planes, one side of the 180-degree axis, room in front of the look. The camera never starts or ends a shot stopped, and its speed at the end of a shot matches the start of the next. In Route A the blockout becomes three still frames per act plus words.
 6. **Draft in batches, compare, then spend on 1080p.** Five 480p drafts per act, same prompt, side by side. The best shots come from different drafts: a later round can borrow the drawing of one draft and the impacts of another, named by role in the prompt.
 7. **1080p only for what the edit kept.** Finalize with the draft's own job (`draft_job_id` and `resolution` only; anything else returned an error). Four takes finalized before the edit made none of the cut: 77.5 credits for nothing.
 8. **Every spoken word is Japanese, with a reason and a feeling.** An English "Gotcha!" was rejected on sight. One short line per act, tied to an action, with the emotion written next to it, and "no subtitles" in the prompt; subtitles go in the edit.
