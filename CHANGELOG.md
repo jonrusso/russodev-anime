@@ -7,6 +7,9 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Step 4: cinema composition shot by shot (thirds, leading lines, three planes, 180-degree axis, look room), perspective (horizon, camera height, lens) and a shot composition sheet in `assets/templates/`. The blockout template draws a thirds grid and the horizon (key `g`), never in the exported frames.
 - Route B: Anime Studio runs on Kling 4.5 (model card) and adds prompt writing, a style preset, held drawings (`fps`) and its own reference sheet; what each layer targets among the Kling 4.5 artifacts, with the director's own words.
 
+### Fixed
+- Claude Code plugin install: the marketplace entry set `strict: false` and `skills` next to a `plugin.json`, so Claude Code would not load the plugin (`claude plugin validate` failed). Both fields removed; install tested with `claude plugin marketplace add` and `claude plugin install`.
+
 ### Changed
 - Only the ASCII @ in the repository; the full-width at sign is written as U+FF20, with a CI gate.
 

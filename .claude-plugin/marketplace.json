@@ -1,15 +1,15 @@
 {
   "name": "russodev-anime",
-  "owner": {"name": "russodev"},
+  "owner": {
+    "name": "russodev"
+  },
   "description": "Anime fight films on Higgsfield: Kling 4.5 References and the Anime Studio framework, from cast to Reels.",
   "plugins": [
     {
       "name": "russodev-anime",
       "source": "./",
-      "strict": false,
       "description": "Plan, prompt, generate and edit a short anime fight film on Higgsfield, the way VERA vs NINA was made.",
-      "version": "0.1.3",
-      "skills": ["./skills/russodev-anime"]
+      "version": "0.1.3"
     }
   ]
 }
