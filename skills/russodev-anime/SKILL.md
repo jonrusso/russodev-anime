@@ -4,7 +4,7 @@ description: Plans, prompts, generates and edits a short anime fight film on Hig
 license: Apache-2.0
 compatibility: Python 3.10+ and ffmpeg/ffprobe for the scripts, Pillow for the contact sheet. A Higgsfield account through the MCP connector, the site or the higgsfield CLI. A modern browser for the Three.js blockout. Premiere Pro or another editor for the cut.
 metadata:
-  version: "0.1.3"
+  version: "0.1.4"
   author: "russodev"
 ---
 
@@ -22,10 +22,10 @@ Steps 1 to 4 and 6 to 9 are the same in both routes. They differ only in the vid
 | Shape | one act per call, 6 to 7 s, cut later | one scene per call, 3 to 45 s, shots numbered inside the prompt |
 | References | sheets, blockout frames and draft frames as `<<<image_N>>>` | `@image1` to `@image10`, or a numbered reference sheet as the start frame |
 | Control | every image and every word is yours | built-in style, palette, tempo, `direction: fight`, fps, `language: ja`, sound |
-| Evidence | tested: 37 drafts, 9 finals, one finished film | documented by Higgsfield and shown in their ITOKIRI guide; not tested by us yet |
+| Evidence | tested: 37 drafts, 9 finals, one finished film | documented by Higgsfield and shown in their ITOKIRI guide; one artifact test by the director, no film yet |
 | Reference | [05a Kling drafts and finals](references/05a-kling-drafts-and-finals.md) | [05b Anime Studio video](references/05b-anime-studio-video.md) |
 
-Pick A when you want to steer each act with your own frames and the camera from a blockout. Pick B when you want longer scenes, many episodes in parallel and Higgsfield's own fight direction; the director credits Anime Studio with fixing many of the artifacts of raw Kling 4.5 at 480p (what each layer does: [05b](references/05b-anime-studio-video.md)). The sheets in both routes come from Anime Studio's image models, which is what we used. Setup for the MCP connector, the CLI and the official Higgsfield skills: [00 setup and routes](references/00-setup-and-routes.md).
+Pick A when you want to steer each act with your own frames and the camera from a blockout. Pick B when you want longer scenes, many episodes in parallel and Higgsfield's own fight direction; in the director's test, three Anime Studio layers cleaned up the 480p artifacts of Kling 4.5: its own prompt, the drawings a second (`fps`) and the redraw of a non-anime first frame; style and palette were not among them ([05b](references/05b-anime-studio-video.md)). The sheets in both routes come from Anime Studio's image models, which is what we used. Setup for the MCP connector, the CLI and the official Higgsfield skills: [00 setup and routes](references/00-setup-and-routes.md).
 
 ## The nine steps
 

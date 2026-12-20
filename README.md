@@ -8,7 +8,7 @@
 
 </div>
 
-> Uma skill para fazer um curta de luta em anime com IA na [Higgsfield](https://go.rotasaas.com/anime-gh): elenco original, ficha de personagem e de cenário, blockout de câmera, rascunhos em 480p, falas em japonês, edição com takes inteiros e versão vertical para Reels. É o método por trás de VERA vs NINA, 19,7 s feitos em cerca de duas horas com o Kling 4.5 Preview. As fichas dos personagens e dos cenários saíram do [Anime Studio](https://higgsfield.ai/anime-studio?utm_id=vxaumh&utm_source=github&utm_medium=influencer&utm_campaign=029_anime_kling45&utm_content=russodev_029_anime_studio) da Higgsfield, e recomendamos começar por ele. Ele roda sobre o próprio Kling 4.5 e acrescenta o estilo fixo, os desenhos segurados (fps de anime) e a folha de referência, o que corrige muitos artefatos dos rascunhos de 480p.
+> Uma skill para fazer um curta de luta em anime com IA na [Higgsfield](https://go.rotasaas.com/anime-gh): elenco original, ficha de personagem e de cenário, blockout de câmera, rascunhos em 480p, falas em japonês, edição com takes inteiros e versão vertical para Reels. É o método por trás de VERA vs NINA, 19,7 s feitos em cerca de duas horas com o Kling 4.5 Preview. As fichas dos personagens e dos cenários saíram do [Anime Studio](https://higgsfield.ai/anime-studio?utm_id=vxaumh&utm_source=github&utm_medium=influencer&utm_campaign=029_anime_kling45&utm_content=russodev_029_anime_studio) da Higgsfield, e recomendamos começar por ele. Ele roda sobre o próprio Kling 4.5 com camadas por cima. No teste do Russo, três delas limparam os artefatos dos rascunhos de 480p: o prompt que o próprio Studio escreve, os desenhos por segundo (fps 8, 12, 16 ou 24) e o redesenho no estilo de um primeiro quadro que não é anime. Estilo e paleta não estavam entre elas.
 
 O resultado: [o Reel no Instagram](https://www.instagram.com/p/DhJbTe3BsG2/). A skill cobre o processo inteiro desse filme, sem pular passo: conceito e plano, teste de estilo, fichas, referências de câmera com mais de 3 pontos de fuga, blockout, cinco rodadas de rascunhos, finais em 1080p, edição com J cut, L cut e fade de áudio, versão 9:16, legenda em japonês e português e a legenda do post, com os números reais de cada etapa.
 
@@ -46,8 +46,9 @@ A skill e os guias estão em inglês de propósito: é a língua em que os agent
 | O que é | o que fizemos em VERA vs NINA | o framework oficial da Higgsfield |
 | Vídeo | um ato por chamada, 6 a 7 s | uma cena de 3 a 45 s com planos numerados |
 | Referências | fichas, quadros do blockout e dos rascunhos | até 10 imagens ou uma folha de referência como primeiro quadro |
-| Por baixo | Kling 4.5 direto | Kling 4.5 com o estúdio por cima: prompt escrito pelo Anime Studio, estilo fixo, fps de anime, folha de referência |
-| Situação | testada, com filme pronto | documentada pela Higgsfield, ainda não testada por nós |
+| Por baixo | Kling 4.5 direto | Kling 4.5 com o estúdio por cima: prompt escrito pelo Anime Studio, desenhos por segundo, redesenho do 1º quadro, estilo e folha de referência |
+| Artefatos do 480p | à mão, pelo prompt e pela conferência | no teste do Russo, limpos pelo prompt do Studio, pelos desenhos por segundo e pelo redesenho do 1º quadro |
+| Situação | testada, com filme pronto | documentada pela Higgsfield; um teste do Russo nos artefatos, sem filme pronto |
 
 As duas usam as mesmas fichas do Anime Studio, o mesmo brief e as mesmas regras de fala e de espaço. A skill também ensina a usar o conector MCP, a CLI da Higgsfield (com preços conferidos por `generate cost`) e as [skills oficiais da Higgsfield](https://github.com/higgsfield-ai/skills).
 
@@ -97,7 +98,7 @@ examples/vera-nina/  o estudo de caso
 | ChatGPT (agent skills) | Suportado |
 | Conector MCP da Higgsfield | Testado no filme de exemplo |
 | CLI `higgsfield` | Preços conferidos; geração pela CLI não testada no filme |
-| Anime Studio vídeo (Rota B) | Documentado, não testado |
+| Anime Studio vídeo (Rota B) | Documentado; um teste do Russo nos artefatos do 480p |
 | macOS | Testado |
 | Linux | Scripts e testes rodam no CI |
 | Windows | Não testado |
@@ -131,6 +132,6 @@ Código: [Apache 2.0](LICENSE). Textos, prompts e imagens de exemplo: [CC BY 4.0
 
 **russodev-anime** is an Agent Skill for Claude Code and ChatGPT that plans, prompts, generates and edits a short anime fight film on [Higgsfield](https://go.rotasaas.com/anime-gh). It is the method behind VERA vs NINA (19.7 s, five takes, about two hours, 533.5 credits): an original cast with the style written in words, an Anime Studio style test and locked sheets, a Three.js camera blockout with speed matching at every cut, Kling 4.5 Preview References drafts at 480p in batches of five, 1080p only for the takes the edit kept, Japanese lines with a feeling, measured traps, an edit with whole takes and J and L cuts, and a 9:16 vertical made with Higgsfield's AI reframe or a new 9:16 generation, shown to the owner before anything paid is dropped. The sheets came from Higgsfield's [Anime Studio](https://higgsfield.ai/anime-studio?utm_id=vxaumh&utm_source=github&utm_medium=influencer&utm_campaign=029_anime_kling45&utm_content=russodev_029_anime_studio), which we recommend as the starting point.
 
-It also maps Higgsfield's official Anime Studio route (`animation_studio_video`, up to 45 s, numbered shots), marked as documented but not yet tested by us, and covers the Higgsfield MCP connector, the `higgsfield` CLI and the official Higgsfield skills.
+It also maps Higgsfield's official Anime Studio route (`animation_studio_video`, up to 45 s, numbered shots), documented, with one artifact test by the author (its own prompt, drawings a second and a redrawn non-anime first frame cleaned up the 480p artifacts of Kling 4.5; style and palette did not), and covers the Higgsfield MCP connector, the `higgsfield` CLI and the official Higgsfield skills.
 
 Install: `npx skills add jonrusso/russodev-anime`, or give your agent this repository's link and it will follow [INSTALL_FOR_AGENTS.md](INSTALL_FOR_AGENTS.md). Start with [the skill](skills/russodev-anime/SKILL.md) and [the case study](examples/vera-nina/CASE_STUDY.md).

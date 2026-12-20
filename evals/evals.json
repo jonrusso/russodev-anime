@@ -48,7 +48,7 @@
     "files": [],
     "expected_behavior": [
       "Explains Route B (animation_studio_video, up to 45 s, @imageN references or a start-frame reference sheet, direction fight, language ja)",
-      "Says that Route B is documented by Higgsfield but not yet tested by the skill's author",
+      "Says that Route B is documented by Higgsfield and that the author only ran an artifact test with it, with no finished film",
       "Loads /anime-studio through the MCP connector before planning and notes tempo Auto for numbered shots",
       "Keeps the same sheets, brief, Japanese lines and space rules as Route A"
     ]

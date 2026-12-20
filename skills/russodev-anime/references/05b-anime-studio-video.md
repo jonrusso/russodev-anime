@@ -1,21 +1,23 @@
-# 05b. Route B: Anime Studio video (official, not yet tested by us)
+# 05b. Route B: Anime Studio video (official; one artifact test by us, no film yet)
 
-This page summarizes Higgsfield's own framework: the `/anime-studio` preset in the MCP connector and their guide [How to make an anime episode with Higgsfield MCP in Claude](https://higgsfield.ai/guides/itokiri-anime), where their team made ITOKIRI, a 4.5-minute film with 23 scenes and 268 generations. We have not made a film with this route yet. Load `/anime-studio` before you plan: its rules are the source and they change.
+This page summarizes Higgsfield's own framework: the `/anime-studio` preset in the MCP connector and their guide [How to make an anime episode with Higgsfield MCP in Claude](https://higgsfield.ai/guides/itokiri-anime), where their team made ITOKIRI, a 4.5-minute film with 23 scenes and 268 generations. We have not made a film with this route yet; the director ran one test of it against the 480p artifacts of Kling 4.5 (below). Load `/anime-studio` before you plan: its rules are the source and they change.
 
 ## Anime Studio is Kling 4.5 with a studio around it
 
 The model card, read through the connector on 19/12/2026 (`models_explore`, `animation_studio_video`), says it plainly: Anime Studio "draws one hand-drawn anime clip per take, rendered by Kling 4.5 from a prompt Animation Studio writes for it". So Route B runs on the same video model as Route A. What changes is what the studio does around it, and that is where the director saw the difference. In the Reel about this film he says the Anime Studio "está resolvendo vários problemas de artefatos que acabam gerando em gerações de 480p" (is solving several of the artifact problems that 480p generations end up with).
 
-What each layer is documented to do, next to the Kling 4.5 problem it goes after. The left two columns are Higgsfield's documentation. The right column is our reading of our own Route A traps; we have not measured Route B ourselves.
+**In the director's test, three layers cleaned up the 480p artifacts:** the prompt the studio writes for Kling 4.5, the drawings a second (`fps`) and the redraw of a first frame that is not anime. Style and palette were not among them. Higgsfield does not present Anime Studio as an artifact fixer; this is what worked in his test. He did not list which artifacts he saw, so the last column is our reading of our own Route A traps, not a measure.
 
-| Layer of Anime Studio (documented) | What it does | Kling 4.5 problem it targets in Route A |
-|---|---|---|
-| The studio writes the Kling prompt | your scene text is rewritten into the prompt Kling receives, with the anime direction (`fight`, `thriller`...) | prompts that drift from anime into a generic look; we wrote every technique by hand (held poses, smears, impact frames) |
-| Built-in `style` preset on video | the same ink, era and shading as the sheets; "without a preset each request settles its own line and color" | line weight and colour changing from take to take |
-| `fps` 24, 16, 12 or 8: "new drawings a second, applied to the rendered clip" | real held drawings, as in TV anime (12 = on twos) | in-between frames that melt and wobble on fast moves, which no anime has |
-| One reference sheet the studio assembles and trims itself | up to 10 pictures drawn into one sheet the clip opens on, then cut off | leftover reference frames; faces drifting from the sheets |
-| `start_image` "redrawn in the style first when it is not anime" | a non-anime frame is redrawn in the chosen style before it moves | a blockout or photo frame leaking its look into the take |
-| 480p draft, 1080p from the same `draft_job_id` | the same as Route A | the softness and blocks of the 480p are compression; the 1080p re-renders them (measured in Route A) |
+| Layer of Anime Studio (documented) | What it does | In the director's test | Kling 4.5 problem it likely targets (our reading) |
+|---|---|---|---|
+| The studio writes the Kling prompt | your scene text is rewritten into the prompt Kling receives, with the anime direction (`fight`, `thriller`...) | **cleaned the 480p artifacts** | prompts that drift from anime into a generic look; in Route A we wrote every technique by hand (held poses, smears, impact frames) |
+| `fps` 24, 16, 12 or 8: "new drawings a second, applied to the rendered clip" | real held drawings, as in TV anime (12 = on twos) | **cleaned the 480p artifacts** | in-between frames that melt and wobble on fast moves, which no anime has |
+| `start_image` "redrawn in the style first when it is not anime" | a non-anime frame is redrawn in the chosen style before it moves | **cleaned the 480p artifacts** | a blockout or photo frame leaking its look into the take |
+| Built-in `style` preset and `palette` on video | the same ink, era and shading as the sheets; "without a preset each request settles its own line and color" | not among the layers that cleaned them | line weight and colour changing from take to take |
+| One reference sheet the studio assembles and trims itself | up to 10 pictures drawn into one sheet the clip opens on, then cut off | not asked | leftover reference frames; faces drifting from the sheets |
+| 480p draft, 1080p from the same `draft_job_id` | the same as Route A | not asked | the softness and blocks of the 480p are compression; the 1080p re-renders them (measured in Route A) |
+
+To use it: keep the studio's own prompt writing (send your scene, do not fight its rewrite), pick `fps` 12 or 8 for held drawings, and when the first frame comes from a blockout or a photo, send it as `start_image` so the studio redraws it in the style before it moves.
 
 The `/anime-studio` finishing notes also mention an **Auto Cleanup** pass that never runs by itself: check that it is in the model catalog before you count on it, and ask for it only if your user wants it.
 

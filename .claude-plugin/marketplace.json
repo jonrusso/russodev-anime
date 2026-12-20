@@ -9,7 +9,7 @@
       "name": "russodev-anime",
       "source": "./",
       "description": "Plan, prompt, generate and edit a short anime fight film on Higgsfield, the way VERA vs NINA was made.",
-      "version": "0.1.3"
+      "version": "0.1.4"
     }
   ]
 }

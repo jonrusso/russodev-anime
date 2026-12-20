@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com), versioning: SemVer.
 
+## [0.1.4] - 2026-12-19
+### Changed
+- Route B, from the director's own test: three Anime Studio layers cleaned up the 480p artifacts of Kling 4.5 (the prompt the studio writes, the drawings a second and the redraw of a non-anime first frame). Style and palette were not among them. No claim that Anime Studio is an official artifact fixer; which artifacts he saw is not recorded, so the per-layer targets stay marked as our reading.
+
 ## [0.1.3] - 2026-12-19
 ### Added
 - Step 4: cinema composition shot by shot (thirds, leading lines, three planes, 180-degree axis, look room), perspective (horizon, camera height, lens) and a shot composition sheet in `assets/templates/`. The blockout template draws a thirds grid and the horizon (key `g`), never in the exported frames.
